@@ -1,0 +1,98 @@
+
+===== PAGE 1 =====
+Referee Report
+Manuscript: “Unbounded Dynamic Concave Utilities via BSDEs”
+S. Fan, Y. Hu, S. Tang
+1. Summary
+The paper represents the dynamic concave utility (equivalently, dynamic convex risk measure)
+Ut(ξ) := ess infq∈Q EQq[ξ +
+∫T
+t f(s,qs)ds|Ft] of a possibly unbounded endowmentξ as the value
+process of a BSDE, for a general convex core function f. Two diﬃculties arise for unbounded
+ξ: well-posedness of the dual BSDE (3.3), and attainability of the inﬁmum – which fails to
+be veriﬁable with the “too large” set Q1 (Delbaen–Peng–Rosazza Gianin [20], Delbaen–Hu–
+Bao [17]) or the “too small” setQ2 (Drapeau–Kupper–Rosazza Gianin–Tangpi [24]). The paper’s
+solution is to build a set Q(ξ,f ) depending jointly on ξ and f (Eq. (3.1)), and to match four
+growth scenarios of f (quadratic, sub-quadratic, super-linear, linear – (A1)-(A4)/(H1)-(H4))
+with four corresponding classes of unbounded endowments, for whichUt(ξ) is well-deﬁned, solves
+BSDE (3.3), and attains its inﬁmum (Theorem 3.1). The proof relies on two new moment
+inequalities (Prop. 4.1 from Young’s inequality, Prop. 4.3 from Itˆ o + Gronwall) combined with
+the de la Vall´ ee-Poussin criterion, avoiding the BMO-martingale techniques used in [4,17,20,24].
+2. Main contributions
+• A single admissible setQ(ξ,f ) that simultaneously ensures well-posedness and attainability
+for unbounded ξ (Theorem 3.1), closing the gap left open in Remark 3.3(i)-(ii).
+• Four parallel scenarios linking the growth off/g to matching Orlicz-type/exponential-moment
+spaces, consistent with the authors’ own recent BSDE existence results ([6,7,8,27,28,29,38]).
+• Two reusable technical inequalities (Prop. 4.1, 4.3), of interest beyond the present applica-
+tion.
+• A well-chosen set of examples (Example 3.2), recovering in particular the classical dynamic
+entropic risk measure.
+3. Mathematical comments
+(a) Utility axioms. SinceQ(ξ,f ) depends on ξ, concavity of {Ut(·)} (property (iii), Intro-
+duction) is not immediate from the variational formula (3.2) alone. The paper settles this at
+the end of§4.2 by identifying Ut(ξ) =Yt and invoking the comparison theorem for BSDE (3.3),
+with a reference to Fan–Hu–Tang [29]. A short, self-contained paragraph explaining why the
+comparison theorem suﬃces to deduce properties (i)-(iv) would remove any doubt for readers
+unfamiliar with [29].
+1
+===== PAGE 2 =====
+(b) Marginal contribution. Proposition 2.3, on which Theorem 3.1 rests, largely assembles
+the authors’ own recent existence-uniqueness results. This is a legitimate and solid founda-
+tion, but the Introduction could state more explicitly which parts are genuinely new here: the
+construction ofQ(ξ,f ), Propositions 4.1/4.3, and the attainability argument of Section 4.
+(c) Assumption (A0). The bound k on the selection ¯qt is required to satisfy k < γonly
+in scenario (iv) (§4.5), while (i)-(iii) only use k≤ γ via (3.5). A short comment on why this
+bound becomes binding precisely in the linear-growth case would help. Similarly, Remark 3.3(v)
+asserts, without argument, that boundedness of ¯q in (A0) can be weakened in (i)-(iii); a precise
+statement of how much weakening is possible would make this veriﬁable.
+(d) Related literature on general penalty terms. The core function f plays the role of a
+penalty term in the dual formulation of robust preferences. Two relevant precedents appear to
+be missing (see §5 below): Faidi–Matoussi–Mnif (2017), whose “consistent time penalty” case
+uses a quadratic-growth generator with the terminal utility ¯UT satisfying EP [exp(λ| ¯UT|)]< +∞
+for all λ> 0 – exactly the space∩λ>0 exp(λL) used in Theorem 3.1(i) here, though for a primal
+control problem rather than the dual/attainability question studied in the present paper; and
+Barrieu–El Karoui’s chapter in Carmona’s Indiﬀerence Pricing volume, an early reference on
+the BSDE representation of dynamic convex risk measures via inf-convolution with a penalty
+function.
+4. Exposition and ﬁnancial relevance
+Apart from Example 2.1 and Example 3.2(iii), the paper gives little ﬁnancial interpretation of
+the four growth regimes; a short paragraph linking the quadratic case to exponential-utility
+indiﬀerence pricing, and the sub-quadratic/super-linear cases to power-type utilities, would help
+readers outside the BSDE community. A single table summarizing, for each case of Theorem 3.1,
+the triple (growth of f/g; admissible space for ξ; underlying reference in Prop. 2.3) would also
+ease cross-referencing with the heavy Orlicz-space notation (p. 6) and with Example 3.2.
+5. Suggested additional references
+• W. Faidi, A. Matoussi, M. Mnif, Robust utility maximization with a general penalty term ,
+Int. J. Theor. Appl. Finance, Vol. 20, No. 3, 1750015 (2017).
+• P. Barrieu, N. El Karoui, Pricing, hedging and optimally designing derivatives via minimiza-
+tion of risk measures , in Indiﬀerence Pricing: Theory and Applications , R. Carmona (ed.),
+Princeton University Press, 2009, pp. 77–146.
+6. Minor comments
+• Abstract. It would help to state explicitly, already at this stage, that the attainability result
+concerns the tailor-made sets Q(ξ,f ) introduced in Section 3, rather than the classical sets
+2
+===== PAGE 3 =====
+Q1 orQ2 recalled in the Introduction – this avoids any ambiguity for a reader who consults
+the abstract alone.
+• Introduction. Kobylanski’s foundational paper on quadratic BSDEs [43] appears in the ref-
+erence list, but I did not ﬁnd it cited in the text where quadratic-growth generators are ﬁrst
+discussed, alongside Pardoux–Peng [47]; an inline citation there seems warranted.
+• Theorem 3.1(iv), p. 9. The sentence “. . . andY∗∈∩ µ>0 exp(µL) by the expression that for
+each ¯µ> 0. . . ” reads awkwardly; I would suggest “. . . and the conditionY∗∈∩ µ>0 exp(µL)
+is replaced by the requirement that, for each ¯µ> 0, . . . ”.
+• Example 3.2. The constants γ,λ,c,α are ﬁxed once and for all in Section 2, yet they are
+reused with diﬀerent concrete values in each of the seven items of Example 3.2; a short
+remark to this eﬀect at the start of the example would prevent any confusion.
+• Reference [30]. Fan, Hu and Tang’s “A user’s guide to 1D nonlinear backward stochastic
+diﬀerential equations with applications and open problems” is cited as the arXiv preprint
+2309.06233v1; if it has appeared in a journal since submission, the reference should be up-
+dated accordingly.
+7. Recommendation
+Accept with minor revisions. The paper makes a solid, technically rigorous contribution to
+the dual/BSDE representation of dynamic concave utilities for unbounded endowments, closing a
+genuine gap in the literature and packaging the authors’ recent existence results within a uniﬁed
+duality statement, together with two new reusable inequalities. I found no mathematical error in
+the parts checked in detail. The paper would beneﬁt from addressing these points, in particular
+by providing a self-contained justiﬁcation of the utility axioms, more clearly delineating its
+marginal contribution, and incorporating the missing references.
+3

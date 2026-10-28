@@ -1,0 +1,3581 @@
+
+===== PAGE 1 =====
+Unbounded Dynamic Concave Utilities via BSDEs ⋆
+Shengjun Fana, Ying Hu b, Shanjian Tangc
+aSchool of Mathematics, China University of Mining and Technology, Xuzhou 221116, China
+bUniv. Rennes, CNRS, IRMAR-UMR6625, F-35000, Rennes, France
+cDepartment of Finance and Control Sciences, School of Mathematical Sciences, FudanUniversity, Shanghai
+200433, China
+Abstract
+The dynamic concave utility (or the dynamic convex risk measure) of an unbounded endowment is studied
+and represented as the value process in the unique solution of a backward stochastic diﬀerential equation
+(BSDE) with an unbounded terminal value, with the help of our recent existence and uniqueness results
+on unbounded solutions of scalar BSDEs whose generators have a linear, super-linear, sub-quadratic or
+quadratic growth. Moreover, the inﬁmum in the dynamic concave utility is shown to be achieved. The
+Fenchel-Legendre conjugates of convex functions, the de la Vall´ ee-Poussin theorem, and Young’s and
+Gronwall’s inequalities constitute the main ingredients of the dual representation.
+Keywords: Dynamic concave utilities, Dynamic convex risk measure, Dual representation,
+Backward stochastic diﬀerential equation, Unbounded terminal value.
+2010 MSC: 60H10, 60G44, 91B30
+1. Introduction
+Utility or risk measure is deﬁned via axioms to characterize the preference of an economic agent, or
+the risk of a random endowment (a contingent claim), via phenomenological properties of the preference
+in economics or the risk in risk management. The reader is referred to [22, 26, 36, 20, 17, 16, 3] for
+utilities, [1, 14, 15] for coherent risk measures, [34, 32, 33, 11, 12, 51] for convex risk measures, [45, 40]
+for monetary risk measures, and [9, 44, 53] for star-shaped risk measures. The dynamic version of
+this theme, that is the dynamic utility or the dynamic risk measure, as a time-parameterized family of
+operators deﬁned on spaces of random variables, is a popular notion in ﬁnancial mathematics, and has
+received an extensive attention for example in [48, 35, 21, 49, 31, 42, 4, 41, 5, 24, 44, 53]. The paper
+focuses on a dynamic concave utility, or equivalently a dynamic convex risk measure, with an emphasis
+on the unboundedness of elements (as random variables) of the family of operators’ domains.
+Fix a nonnegative real number T > 0 and an integer d≥ 1. Assume that ( Bt)t∈[0,T] is a standard
+d-dimensional Brownian motion deﬁned on some complete probability space (Ω ,F, P), (Ft)t≥0 is its
+⋆This work is supported by National Natural Science Foundation of China (Nos. 12171471, 12031009 and 11631004),
+by Key Laboratory of Mathematics for Nonlinear Sciences (Fudan University), Ministry of Education, Handan Road 220,
+Shanghai 200433, China; by Lebesgue Center of Mathematics “Investissements d’avenir” program-ANR-11-LABX-0020-01,
+by CAESARS-ANR-15-CE05-0024 and by MFG-ANR-16-CE40-0015-01.
+Email addresses: shengjunfan@cumt.edu.cn (Shengjun Fan), ying.hu@univ-rennes1.fr (Ying Hu),
+sjtang@fudan.edu.cn (Shanjian Tang)
+Preprint submitted to AAP September 4, 2026
+===== PAGE 2 =====
+natural and augmented ﬁltration, and FT =F. An equality or inequality between random elements is
+understood to hold true in the P−a.s. sense. For each t∈ [0,T ], L∞(Ft) is the set of Ft-measurable
+scalar bounded random variables, and A(Ft) is a general linear space of Ft-measurable scalar random
+variables containing L∞(Ft). Suppose that A(Fs)⊂A (Ft) for each 0 ≤ s≤ t≤ T . By a dynamic
+concave utility onA(FT ), we mean a family of time-parameterized operators{Ut(·),t∈ [0,T ]} mapping
+fromA(FT ) toA(Ft) such that the following properties are satisﬁed for each t∈ [0,T ]:
+(i) Monotonicity: Ut(ξ)≥Ut(η) for each ξ,η ∈A (FT ) such that ξ≥η;
+(ii) T ranslation invariance: Ut(ξ +η) =Ut(ξ) +η for each ξ∈A (FT ) and η∈A (Ft);
+(iii) Concavity: Ut(θξ + (1−θ)η)≥θUt(ξ) + (1−θ)Ut(η) for all ξ,η ∈A (FT ) and θ∈ (0, 1);
+(iv) Time consistency : Us(ξ) =Us(Ut(ξ)) for each ξ∈A (FT ) and s∈ [0,t ].
+It is noteworthy that if{Ut(·),t∈ [0,T ]} is a dynamic concave utility onA(FT ) and ρt(X) :=−Ut(−X)
+for each t∈ [0,T ] and ξ∈A (FT ), then {ρt(·),t ∈ [0,T ]} deﬁnes a dynamic convex risk measure on
+A(FT ). As a result, all assertions obtained in this paper on dynamic concave utilities have counterparts
+of dynamic convex risk measures.
+It is well known that Backward Stochastic Diﬀerential Equation (BSDEs) introduced by Pardoux
+and Peng [47] oﬀer a signiﬁcant framework to study time consistent dynamic utilities, risk measures and
+nonlinear expectations. See for example [26, 13, 48, 36, 52, 49, 41, 37, 20, 17, 24, 39, 53, 30, 44] for
+details. To understand the essential nature of a dynamic concave utility, we are particularly interested
+in its mathematical representation as an adapted solution of a BSDE. Relevant work has been done in
+this direction, most of it on bounded endowments. In what follows, let us recall some of them.
+Given a lower semi-continuous (LSC) convex function f : Rd→ R+∪{ +∞} such that f(0) = 0 and
+lim inf|q|→+∞f(q)/|q|2 > 0. For any bounded endowment ξ∈L∞(FT ), we deﬁne
+Ut(ξ) := ess inf
+q∈Q1
+EQq
+[
+ξ +
+∫ T
+t
+f(qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t ∈ [0,T ], (1.1)
+where
+Q1 :=
+{
+(qt)t∈[0,T] is an (Ft)-progressively measurable Rd-valued process :
+∫ T
+0
+|qs|2ds< +∞ P−a.s., Lq
+t := exp
+(∫ t
+0
+qs· dBs− 1
+2
+∫ t
+0
+|qs|2ds
+)
+is a martingale on [0,T ], and dQq
+dP :=Lq
+T∈L1(FT )
+}
+,
+(1.2)
+x·y denotes the Euclidean inner product of two vectorsx,y∈ Rd, and EQq[·|Ft] is the expectation operator
+conditioned on the σ-ﬁeldFt under the probability equivalent measure Qq. The time-parameterized
+operator{Ut(·), t∈ [0,T ]} deﬁned via (1.1) is easily veriﬁed to be a dynamic concave utility onL∞(FT ).
+Inversely, as observed in Delbaen, Peng and Rosazza Gianin [20], any dynamic concave utility onL∞(FT )
+has a representation like (1.1) under some extra mild assumptions. Furthermore, Theorems 2.1-2.2 in
+Delbaen, Hu and Bao [17] show that there is an ( Ft)-progressively measurable square-integrable Rd-
+valued process (Zt)t∈[0,T] such that (Ut(ξ),Zt)t∈[0,T] is the unique bounded solution of the following
+2
+===== PAGE 3 =====
+scalar BSDE:
+Yt =ξ−
+∫ T
+t
+g(Zs)ds +
+∫ T
+t
+Zs· dBs, t ∈ [0,T ], (1.3)
+where the function
+g(z) := sup
+q∈Rd
+(z·q−f(q))≥ 0, z ∈ Rd (1.4)
+is conjugate to f and convex, and has the properties that g(0) = 0 and lim sup|z|→+∞g(z)/|z|2 < +∞.
+In other words, for a nonnegative, LSC, convex and super-quadratically growing functionf withf(0) = 0,
+the dynamic concave utility on L∞(FT ) deﬁned via (1.1) has a dual representation as the value process
+in the unique bounded solution to BSDE (1.3).
+Dual representation of an unbounded dynamic convex risk measure via BSDE was investigated in
+Drapeau et al. [24]. More speciﬁcally, in terms of dynamic concave utilities, Theorem 4.5 in [24] veriﬁes
+the following assertion. Given an LSC convex function f : Rd→ R+∪{ +∞} with f(0) = 0 and
+A0(FT ) :={ξ∈F T| sup
+t∈[0,T]
+|E[ξ|Ft]|∈ L1}.
+For any endowmentξ∈A 0(FT ), deﬁne
+Ut(ξ) := ess inf
+q∈Q2
+EQq
+[
+ξ +
+∫ T
+t
+f(qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ], (1.5)
+with
+Q2 :=
+{
+(qt)t∈[0,T] is an (Ft)-progressively measurable Rd-valued process :
+∫ T
+0
+|qs|2ds< +∞ P−a.s., Lq
+t := exp
+(∫ t
+0
+qs· dBs− 1
+2
+∫ t
+0
+|qs|2ds
+)
+is a martingale on [0,T ], and dQq
+dP :=Lq
+T∈L∞(FT )
+}
+.
+(1.6)
+Then, Yt := Ut(ξ) is well-deﬁned and there is an ( Ft)-progressively measurable Rd-valued process
+(Zt)t∈[0,T] such that (Yt,Zt)t∈[0,T] is the unique minimal supersolution of a convex BSDE with the termi-
+nal value−ξ and the driver g deﬁned in (1.4) (see Drapeau, Heyne and Kupper [23]): that is, ( Yt)t∈[0,T]
+is (Ft)-adapted and c` adl` ag, (Zt)t∈[0,T] is (Ft)-progressively measurable such that
+∫T
+0 |Zt|2dt< +∞ and
+(
+∫t
+0Zs· dBs)t∈[0,T] is a supermartingale, and (Yt,Zt)t∈[0,T] fulﬁls
+Ys≥Yt +
+∫ t
+s
+g(Zu)du−
+∫ t
+s
+Zu· dBu, ∀ 0≤s≤t≤T, and YT≥−ξ; (1.7)
+moreover, if ( ˜Yt, ˜Zt)t∈[0,T] also satisﬁes the above conditions, then Yt≤ ˜Yt for each t∈ [0,T ]. Note
+that a unique minimal supersolution (Yt,Zt)t∈[0,T] of BSDE (1.7) is not necessarily an adapted solution
+( ¯Yt, ¯Zt)t∈[0,T] of the corresponding BSDE
+¯Yt =−ξ +
+∫ T
+t
+g( ¯Zs)ds−
+∫ T
+t
+¯Zs· dBs, t∈ [0,T ]. (1.8)
+However, according to Theorem 4.6 of Drapeau et al. [24], if the inﬁmum in U0(ξ) of (1.5) is achieved for
+someq∈Q 2, the unique minimal supersolution (−Ut(ξ),Zt)t∈[0,T] of BSDE (1.7) is actually an adapted
+solution of BSDE (1.8): that is, ( Ut(ξ),Zt)t∈[0,T] is an adapted solution of BSDE (1.3), and for each
+3
+===== PAGE 4 =====
+t∈ [0,T ], qt∈ ∂g(Zt) and Ut(ξ) is also achieved for q∈Q 2. In other words, for a nonnegative, LSC
+and convex function f with f(0) = 0, the dynamic concave utility on A0(FT ) deﬁned via (1.5) has a
+dual representation as the value process in the unique adapted solution to BSDE (1.3) provided that the
+inﬁmum ofU0(ξ) in (1.5) is attained inQ2 deﬁned via (1.6) for each ξ∈A 0(FT ). However, the inﬁmum
+in U0(ξ) of (1.5) is not necessarily achieved in Q2, and it is generally hard to verify attainability of the
+inﬁmum due to the fact that the Lq
+T inQ2 is essentially bounded.
+On the other hand, consider a nonnegative, LSC, convex and super-quadratically growing function
+f with f(0) = 0. For any unbounded endowment ξ of ﬁnite exponential moments of arbitrary order,
+Briand and Hu [6, 7] conﬁrm that BSDE (1.3) still has a unique adapted solution ( Yt,Zt)t∈[0,T] such
+that supt∈[0,T]|Yt| has ﬁnite exponential moments of arbitrary order, and the associated comparison
+theorem and stability theorem on the solutions of preceding BSDEs hold. Then, the following questions
+are naturally asked: for an endowment ξ admitting ﬁnite exponential moments of arbitrary order, is
+there a setQ(ξ,f ) of density processes (qt)t∈[0,T] of probability equivalent measures Qq (likeQ1 andQ2
+in (1.2) and (1.6)) associated with ( ξ,f ) such that the following operator
+Ut(ξ) := ess inf
+q∈Q(ξ,f)
+EQq
+[
+ξ +
+∫ T
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ], (1.9)
+is well-deﬁned and represented as the value process in the unique adapted solution of BSDE (1.3), and
+such that the inﬁmum in (1.9) is attainable for some q∈Q (ξ,f )? If the answer is yes for some Q(ξ,f ),
+then the operator {Ut(·), t∈ [0,T ]} deﬁned via (1.9) constitutes a dynamic concave utility on a space
+of possibly unbounded endowments admitting ﬁnite exponential moments of arbitrary order. Intuitively,
+the setQ(ξ,f ) is neither too large like Q1 nor too small like Q2 in order to ensure both well-posedness
+and attainability of (1.9). Furthermore, another question is also naturally asked: are there larger linear
+spaces of possibly unbounded endowmentsξ connected to diﬀerent features of functionsf and setsQ(ξ,f )
+where the preceding duality representation and attainability of the inﬁmum remain true? In this paper,
+we shall give some aﬃrmative answers to these two questions.
+More speciﬁcally, we ﬁrst present recent existence and uniqueness results on unbounded solutions of
+scalar BSDEs whose generators have a linear, super-linear, sub-quadratic or quadratic growth established
+in [7, 38, 8, 27, 28, 46, 29, 30], where the possibly unbounded terminal value ξ belongs to various linear
+spaceA(FT ) containing L∞(FT ). See Proposition 2.3 in Section 2 for details. Then, with the help of
+these results, under four diﬀerent scenarios of the endowment and core function (ξ,f ) that are respectively
+linked to the linear, super-linear, sub-quadratic or quadratic growth on the generator g of BSDE (1.3),
+we prove that for suitable setsQ(ξ,f ), the dynamic concave utility of a possibly unbounded endowment
+ξ deﬁned via (1.9) is well-deﬁned, it can be represented as the value process in the unique adapted
+solution of BSDE (1.3), and the inﬁmum in (1.9) is attainable. In particular, we consider the general
+case of core function f, which might be time-varying and random. See Theorem 3.1 in Section 3 for
+details. Theorem 3.1 strengthens the corresponding result in Delbaen, Peng and Rosazza Gianin [20] and
+Delbaen, Hu and Bao [17] to the case of an unbounded endowment. Some results obtained in Drapeau
+et al. [24] are also improved to some extent. More importantly, Theorem 3.1 makes it possible to compute
+4
+===== PAGE 5 =====
+the unbounded dynamic concave utilities via solving the solution of BSDEs by numerical algorithms such
+as Monte Carlo method. See Remark 3.3 in Section 3 for more details. In addition, in Example 3.2 of
+Section 3 we present several examples to illustrate Theorem 3.1.
+The proof of Theorem 3.1 is quite involved. The whole idea is distinguished from those used in [4,
+21, 20, 17, 24] where some truncation and approximation arguments, the BMO-martingale theory, Doob-
+Meyer decomposition of a supermartingale and some supermartingale property are usually employed.
+For our case, with the help of Young’s and Gronwall’s inequalities, we ﬁrst propose and prove two useful
+technical propositions (see Propositions 4.1 and 4.3 in Section 4), where new test functions have to be
+calculated with Itˆ o’s formula. Then, by virtue of these two propositions along with Proposition 2.3,
+using standard duality arguments such as the Fenchel-Legendre transform of a convex functional and
+the Fenchel-Moreau theorem as well as the de la Vall´ ee-Poussin theorem, we verify the desired dual
+representation in Theorem 3.1.
+The rest of the paper is organized as follows. In Section 2, we introduce notations, spaces and
+preliminary existence and uniqueness results (Proposition 2.3) on adapted solutions to scalar BSDEs
+whose generators have a linear, super-linear, sub-quadratic or quadratic growth. In Section 3, we state
+Theorem 3.1 on the dual representation of dynamic concave utilities deﬁned on diverse linear spaces of
+unbounded endowments via the solutions of BSDEs with unbounded terminal values and attainability of
+the inﬁmum, and give remarks and examples (Example 3.2 and Remark 3.3) to illustrate the theorem.
+Finally in Section 4, we prove Theorem 3.1 with two auxiliary propositions (Propositions 4.1 and 4.3).
+2. Preliminaries
+First of all, we introduce some notations and spaces used in this paper. Let R+ := [0, +∞), and
+for a,b ∈ R, let a∧b := min{a,b}, a+ := max{a, 0} and a− :=− min{a, 0}. Let 1A(x) represent the
+indicator function of set A. For a convex function f : Rd→ R, denote by ∂f (z0) its subdiﬀerential
+at z0, which is the non-empty convex compact set of elements u ∈ Rd such that for each z ∈ Rd,
+f(z)−f(z0)≥u· (z−z0). Denote by ΣT the set of all (Ft)-stopping times τ taking values in [0,T ]. For
+an (Ft)-adapted scalar process ( Xt)t∈[0,T], we say that it belongs to class (D) if the family of random
+variables{Xτ : τ ∈ ΣT} is uniformly integrable. Throughout the whole paper, we will be given two
+(Ft)-progressively measurable nonnegative scalar processes ( ht)t∈[0,T] and (¯ht)t∈[0,T], and four positive
+constantsγ,λ,c> 0 and α∈ (1, 2). Let α∗ > 2 represent the conjugate of α, i.e., 1/α + 1/α∗ = 1.
+Forp,µ> 0 and t∈ [0,T ], we denote by Lp(Ft) the set of Ft-measurable scalar random variables η
+such that E[|η|p]< +∞, and deﬁne the following three spaces ofFt-measurable scalar random variables:
+L(lnL)p(Ft) :={η∈F t|E [|η|(ln(1 +|η|))p]< +∞},
+L exp[µ(lnL)p](Ft) :={η∈F t|E [|η| exp (µ(ln(1 +|η|))p)]< +∞}
+and
+exp(µLp)(Ft) :={η∈F t|E [exp (µ|η|p)]< +∞}.
+5
+===== PAGE 6 =====
+It is not hard to verify that these spaces become smaller when the parameter µ or p increases, and for
+eachµ, ¯µ,r> 0 and 0 <p< 1<q ,
+L∞(Ft)⊂ exp(µLr)(Ft)⊂L exp[¯µ(lnL)q](Ft)⊂L exp[µ lnL](Ft) =L1+µ(Ft)
+and
+Lq(Ft)⊂L exp[µ(lnL)p](Ft)⊂L(lnL)r(Ft)⊂L1(Ft).
+For eachp,µ> 0 and 0 < ¯p≤ 1< ˜p, it is clear that the following spaces
+L exp[µ(lnL)¯p](Ft),
+⋂
+¯µ>0
+L exp[¯µ(lnL)¯p](Ft),
+⋃
+¯µ>0
+L exp[¯µ(lnL)˜p](Ft) and
+⋂
+¯µ>0
+exp(¯µLp)(Ft)
+are all linear spaces containing L∞(Ft). Note that under the conditions without causing confusion, the
+σ-algebra (FT ) is usually omitted in these notations on the spaces of random variables. We would like
+to introduce the following practical examples of unbounded endowments in a ﬁnancial market.
+Example 2.1. Let (Xt)t∈[0,T] be the unique adapted solution of the following SDE:
+dXt =b(t,Xt)dt +σ(t,Xt)· dBt, t ∈ [0,T ]; X0 =x0,
+wherex0∈ R is a constant and both b(t,x ) : [0,T ]× R→ R and σ(t,x ) : [0,T ]× R→ Rd are measurable
+functions such that for each x1,x 2∈ R and t∈ [0,T ], we have
+|b(t,x 1)−b(t,x 2)| +|σ(t,x 1)−σ(t,x 2)|≤ c|x1−x2| and |b(t, 0)| +|σ(t, 0)|≤ c.
+Consider the endowment η :=XT . By the classical theory of SDEs we know that
+η∈L2⊂
+⋂
+µ>0
+L exp[µ(lnL)
+1
+2 ].
+Moreover, if it is also supposed that |σ(t,x )|≤ c for each (t,x )∈ [0,T ]× R, then the argument in Briand
+and Hu [7, page 563] implies that there exists two positive constants c1 and c2 depending only on (c,T )
+such that
+E
+[
+exp
+(
+c1 sup
+t∈[0,T]
+|Xt|2
+)]
+≤c2 exp(c2|x0|2),
+which yields that for each λ> 0,
+η :=XT∈
+⋂
+µ>0
+exp(µL)⊂
+⋂
+µ>0
+exp(µL
+2
+α∗ )⊂
+⋃
+µ>0
+L exp[µ(lnL)1+2λ]⊂L2.
+Finally, if we let d = 1, b(t,x ) :=bx and σ(t,x ) :=σx for two positive constants b and σ, then we have
+Xt =x0 exp
+(
+bt− 1
+2σ2 +σBt
+)
+, t ∈ [0,T ].
+Thus, for a typical European call option η := (XT−K)+ with the strike price K >0, we have
+η := (XT−K)+∈
+⋃
+µ>0
+L exp[µ(lnL)1+2λ], λ ∈ (0, 1/2].
+6
+===== PAGE 7 =====
+Finally, let us recall recent results on scalar BSDEs. Consider the following scalar BSDE
+Yt =ξ−
+∫ T
+t
+g(s,Zs)ds +
+∫ T
+t
+Zs· dBs, t∈ [0,T ], (2.1)
+where ξ is called the terminal value, which is an FT -measurable scalar random variable, the random
+functiong(ω,t,z ) : Ω× [0,T ]× Rd→ R, which is (Ft)-progressively measurable for eachz∈ Rd, is called
+the generator of (2.1), and the pair of (Ft)-progressively measurable processes (Yt,Zt)t∈[0,T] taking values
+in R× Rd is called an adapted solution of (2.1) if P−a.s., t↦→Yt is continuous, t↦→|g(t,Zt)| +|Zt|2 is
+integrable, and (2.1) holds. Furthermore, we introduce the following assumptions on the generator g.
+(H0) d P× dt−a.e., g(ω,t,·) is convex.
+(H1) g has a quadratic growth in z, i.e., d P× dt−a.e.,∀z∈ Rd,|g(ω,t,z )|≤ ¯ht(ω) + γ
+2|z|2.
+(H2) g has a sub-quadratic growth in z, i.e., d P× dt−a.e.,∀z∈ Rd,|g(ω,t,z )|≤ ¯ht(ω) +γ|z|α.
+(H3) g has a super-linear growth inz, i.e., dP×dt−a.e.,∀z∈ Rd,|g(ω,t,z )|≤ ¯ht(ω)+γ|z| (ln(e +|z|))λ.
+(H4) g has a linear growth in z, i.e., d P× dt−a.e.,∀z∈ Rd,|g(ω,t,z )|≤ ¯ht(ω) +γ|z|.
+We remark that (H1)-(H4) are alternative sets of assumptions on the generator g.
+Remark 2.2. Both assumptions (H0) and (H4) yield that dP× dt−a.e., for each θ∈ (0, 1) and each
+z1,z 2∈ Rd, we have
+g(ω,t,z 1) =g
+(
+ω,t,θz 2 + (1−θ)z1−θz2
+1−θ
+)
+≤θg(ω,t,z 2) + (1−θ)
+(
+¯ht(ω) +γ|z1−θz2|
+1−θ
+)
+=θg(ω,t,z 2) + (1−θ)¯ht(ω) +γ|z1−θz2|,
+and then, by letting θ→ 1 in the last inequality, we have |g(ω,t,z 1)−g(ω,t,z 2)|≤ γ|z1−z2|, i.e., the
+generatorg is Lipschitz with respect to z.
+Proposition 2.3. Denote ¯ξ :=|ξ|+
+∫T
+0
+¯htdt andY∗ := supt∈[0,T]|Yt|. We have the following assertions.
+(i) Assume that ¯ξ∈∩ µ>0 exp(µL) and the generator g satisﬁes assumptions (H0) and (H1). Then,
+BSDE (2.1) admits a unique adapted solution (Yt,Zt)t∈[0,T] such that Y∗∈∩ µ>0 exp(µL).
+(ii) Assume that ¯ξ∈∩ µ>0 exp(µL
+2
+α∗ ) and the generator g satisﬁes assumptions (H0) and (H2). Then,
+BSDE (2.1) admits a unique adapted solution (Yt,Zt)t∈[0,T] such that Y∗∈∩ µ>0 exp(µL
+2
+α∗ ).
+(iii) Assume that ¯ξ∈∩ µ>0L exp[µ(lnL)( 1
+2 +λ)∨(2λ)] and the generator g satisﬁes assumptions (H0) and
+(H3). Then, BSDE (2.1) admits a unique adapted solution (Yt,Zt)t∈[0,T] such that for each µ> 0,
+the process (|Yt| exp(µ(ln(1 +|Yt|))( 1
+2 +λ)∨(2λ)))t∈[0,T] belongs to class (D).
+Moreover, if there exists a constant ¯µ >0 such that ¯ξ∈ L exp[¯µ(lnL)1+2λ], then for any positive
+constant ˜µ< ¯µ, we have Y∗∈L exp[˜µ(lnL)1+2λ].
+(iv) Assume that ¯ξ∈L exp[µ(lnL)
+1
+2 ] for some µ>µ 0 :=γ
+√
+2T and the generator g satisﬁes (H0) and
+(H4). Then, BSDE (2.1) admits a unique adapted solution (Yt,Zt)t∈[0,T] such that for some ˜µ> 0,
+(|Yt| exp(˜µ
+√
+ln(1 +|Yt|)))t∈[0,T] belongs to class (D). Moreover, if ¯ξ∈⋂
+¯µ>0L exp[¯µ(lnL)
+1
+2 ], then
+for any ¯µ> 0, the process (|Yt| exp(¯µ
+√
+ln(1 +|Yt|)))t∈[0,T] belongs to class (D).
+7
+===== PAGE 8 =====
+Proof. Assertion (i) is a direct consequence of Corollary 6 in Briand and Hu [7], and assertion (ii) follows
+immediately from Theorem 3.1 in Fan and Hu [28]. Furthermore, according to Theorem 2.4 of Fan, Hu
+and Tang [29] together with Doob’s maximal inequality for martingales, we can easily derive assertion
+(iii). Finally, in view of Remark 2.2, assertion (iv) can be obtained by applying Theorem 3.1 of Hu and
+Tang [38] and Theorem 2.5 of Buckdahn, Hu and Tang [8]. The readers are also refereed to Fan and Hu
+[27], O, Kim and Pak [46] and Fan, Hu and Tang [30] for more details. The proof is complete.
+3. Statement of the main result
+In the rest of this paper, we always assume that the random core function
+f(ω,t,q ) : Ω× [0,T ]× Rd→ R∪{ +∞}
+is (Ft)-progressively measurable for each q∈ Rd, and that f satisﬁes the following assumption:
+(A0) d P× dt−a.e., f(ω,t,·) is LSC and convex, and there exists an ( Ft)-progressively measurable
+Rd-valued process (¯qt)t∈[0,T] and a constant k≥ 0 such that d P× dt−a.e.,
+|¯qt(ω)|≤ k and f (ω,t, ¯qt(ω))≤ht(ω).
+Recalling that (ht)t∈[0,T] is a given (Ft)-progressively measurable nonnegative scalar process.
+In particular, if d P× dt−a.e., f(ω,t,·) is a convex function taking values in R and f(ω,t, 0)≡ 0, then
+assumption (A0) is naturally satisﬁed.
+For each endowmentξ∈A (FT ) and random core function f, we deﬁne the following process space:
+Q(ξ,f ) :=
+{
+(qt)t∈[0,T] is an (Ft)-progressively measurable Rd-valued process :
+∫ T
+0
+|qs|2ds< +∞ P−a.s., EQq
+[
+|ξ| +
+∫ T
+0
+(hs +|f(s,qs)|)ds
+]
+< +∞,
+with Lq
+t := exp
+(∫ t
+0
+qs· dBs− 1
+2
+∫ t
+0
+|qs|2ds
+)
+, t∈ [0,T ],
+being a uniformly integrable martingale, and dQq
+dP :=Lq
+T
+}
+.
+(3.1)
+In the present paper, we aim to study that under what conditions on the endowment ξ and the random
+core function f, the spaceQ(ξ,f ) is nonempty, the following time-parameterized operator
+Ut(ξ) := ess inf
+q∈Q(ξ,f)
+EQq
+[
+ξ +
+∫ T
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ], (3.2)
+is well-deﬁned and admits a dual representation via the adapted solution of the following BSDE
+Yt =ξ−
+∫ T
+t
+g(s,Zs)ds +
+∫ T
+t
+Zs· dBs, t∈ [0,T ], (3.3)
+where the generator g of BSDE (3.3) is the Fenchel-Legendre transform of f, i.e.,
+g(ω,t,z ) := sup
+q∈Rd
+(z·q−f(ω,t,q )), ∀(ω,t,z )∈ Ω× [0,T ]× Rd, (3.4)
+8
+===== PAGE 9 =====
+and the inﬁmum in (3.2) is attainable. Hence, the operator{Ut(·), t∈ [0,T ]} deﬁned via (3.2) constitutes
+a dynamic concave utility deﬁned on some linear spaces bigger than L∞(FT ). It is clear from (3.4) and
+(A0) that d P× dt−a.e., g(ω,t,·) is a convex function deﬁned on Rd, and
+g(ω,t,z )≥z· ¯qt(ω)−f(ω,t, ¯qt(ω))≥−k|z|− ht(ω), ∀z∈ Rd. (3.5)
+Furthermore, let us introduce the following assumptions on the core function f.
+(A1) d P× dt−a.e.,∀q∈ Rd, we have f(ω,t,q )≥ 1
+2γ|q|2−ht(ω).
+(A2) d P× dt−a.e.,∀q∈ Rd, we have f(ω,t,q )≥γ− 1
+α−1|q|α∗
+−ht(ω).
+(A3) d P× dt−a.e.,∀q∈ Rd, we have f(ω,t,q )≥c exp
+(
+2γ− 1
+λ|q|
+1
+λ
+)
+−ht(ω).
+(A4) d P× dt−a.e.,∀q∈ Rd, we have f(ω,t,q )≥−ht(ω) and f(ω,t,q )≡ +∞ in the case of |q|>γ .
+We remark that (A1)-(A4) are alternative sets of assumptions on f, and anyone of them can ensure
+that the dual function g of f satisﬁes that d P× dt−a.e., g(ω,t,z )< +∞ for each z∈ Rd.
+The main result of the paper is stated as follows.
+Theorem 3.1. Denote Y∗ := supt∈[0,T]|Yt|. We have the following assertions.
+(i) Assume that the core function f satisﬁes assumptions (A0) and (A1) with
+∫T
+0 htdt∈∩ µ>0 exp(µL).
+Then, the generator g deﬁned in (3.4) satisﬁes assumptions (H0) and (H1) with ¯ht :=ht +k2/2γ.
+Moreover, for each ξ∈∩ µ>0 exp(µL), BSDE (3.3) admits a unique adapted solution (Yt,Zt)t∈[0,T]
+such that Y∗∈∩ µ>0 exp(µL), (¯qt)t∈[0,T]∈Q (ξ,f ), the process (Ut(ξ))t∈[0,T] deﬁned via (3.2) is
+well-deﬁned and can be represented as the preceding value process (Yt)t∈[0,T], and the inﬁmum in
+(3.2) is achieved for qs ∈ ∂g(s,Zs), s∈ [0,T ]. Consequently, the operator {Ut(·), t∈ [0,T ]}
+constitutes a dynamic concave utility on ∩µ>0 exp(µL).
+(ii) Assertion (i) remains true when (A1) and (H1) are respectively replaced by (A2) and (H2) with
+¯ht :=ht +γ− 1
+α−1kα∗
+, and∩µ>0 exp(µL) by∩µ>0 exp(µL
+2
+α∗ ).
+(iii) Assertion (i) remains true when (A1) and (H1) are respectively replaced by (A3) and (H3) with
+¯ht :=ht + exp(2γ− 1
+λ|k|
+1
+λ ) +Cc,γ,λ, where Cc,γ,λ > 0 is a constant depending only on (c,γ,λ ), and
+∩µ>0 exp(µL) by∪µ>0L exp[µ(lnL)1+2λ].
+(iv) Assume that the constant k appearing in (A0) is less than γ. Then, Assertion (i) remains true
+when (A1) and (H1) are respectively replaced by (A4) and (H4) with ¯ht := ht,∩µ>0 exp(µL) by
+∩¯µ>0L exp[¯µ(lnL)
+1
+2 ], and Y∗∈∩ µ>0 exp(µL) by the expression that for each ¯µ> 0,
+the process (|Yt| exp(¯µ
+√
+ln(1 +|Yt|)))t∈[0,T] belongs to class (D).
+Example 3.2. We present the following several examples to illustrate Theorem 3.1.
+9
+===== PAGE 10 =====
+(i) Let (¯qt)t∈[0,T] be an (Ft)-progressively measurableRd-valued process such that|¯qt|≤ γ, dP×dt−a.e..
+Deﬁne the core function f as follows: ∀(ω,t,q )∈ Ω× [0,T ]× Rd, f(ω,t,q ) :=ht(ω) for q = ¯qt(ω)
+and f(ω,t,q ) := +∞, otherwise. Then the function f satisﬁes (A0) and (A4). If
+EQ¯q
+[
+|ξ| +
+∫ T
+0
+hsds
+]
+< +∞, (3.6)
+then
+Ut(ξ) := ess inf
+q∈Q(ξ,f)
+EQq
+[
+ξ +
+∫ T
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+= EQ¯q
+[
+ξ +
+∫ T
+t
+hsds
+⏐⏐⏐⏐⏐Ft
+]
+, t ∈ [0,T ]. (3.7)
+On the other hand, the function f has the following convex conjugate:
+∀(ω,t,z )∈ Ω× [0,T ]× Rd, g (ω,t,z ) := sup
+q∈Rd
+(z·q−f(ω,t,q )) = ¯qt(ω)·z−ht(ω).
+From Girsanov’s theorem, we know that when (3.6) is satisﬁed, the process (Ut(ξ))t∈[0,T] in (3.7)
+is just the value process Y in the unique adapted solution (Yt,Zt)t∈[0,T] of BSDE (3.3) with this
+generator g such that (Yt)t∈[0,T] belongs to class (D) under Q¯q. From Theorem 3.1 (iv), we see
+that for |ξ| +
+∫T
+0 htdt∈∩ µ>0L exp[µ(lnL)
+1
+2 ], the process (Ut(ξ))t∈[0,T] in (3.7) is just the value
+processY in the unique adapted solution (Yt,Zt)t∈[0,T] of BSDE (3.3) with this generator g such
+that for each ¯µ> 0,
+the process (|Yt| exp(¯µ
+√
+ln(1 +|Yt|)))t∈[0,T] belongs to class (D).
+(ii) Deﬁne the core function f as follows: ∀(ω,t,q )∈ Ω× [0,T ]× Rd, f(ω,t,q ) := 0 when|q|≤ γ;
+otherwise, f(ω,t,q ) := +∞. Then function f satisﬁes (A0) and (A4) with ht≡ 0. For ξ∈L2, we
+have
+Ut(ξ) := ess inf
+q∈Q(ξ,f)
+EQq
+[
+ξ +
+∫ T
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+= ess inf
+q·∈Rd:|q·|≤γ
+EQ¯q [ξ|Ft], t ∈ [0,T ]. (3.8)
+On the other hand, the function f has the following convex conjugate:
+∀(ω,t,z )∈ Ω× [0,T ]× Rd, g (ω,t,z ) := sup
+q∈Rd
+(z·q−f(ω,t,q )) =γ|z|.
+From Lemma 3 of Chen and Peng [10], we see that for each ξ ∈ L2, the process (Ut(ξ))t∈[0,T]
+in (3.8) is just the value process (Yt)t∈[0,T] in the unique adapted solution (Yt,Zt)t∈[0,T] of BSDE
+(3.3) with this generator g such that E[supt∈[0,T]|Yt|2 +
+∫T
+0 |Zt|2dt]< +∞. From Theorem 3.1 (iv),
+we see that for each ξ∈∩ µ>0L exp[µ(lnL)
+1
+2 ], the process (Ut(ξ))t∈[0,T] in (3.7) is just the value
+processY in the unique adapted solution (Yt,Zt)t∈[0,T] of BSDE (3.3) with this generator g such
+that for each ¯µ> 0, the process (|Yt| exp(¯µ
+√
+ln(1 +|Yt|)))t∈[0,T] belongs to class (D).
+(iii) Deﬁne the core function f as follows: ∀(ω,t,q ) ∈ Ω× [0,T ]× Rd, f(ω,t,q ) := 1
+2γ|q|2. Then
+f satisﬁes assumptions (A0) and (A1) with ht ≡ 0, and has the following convex conjugate:
+∀(ω,t,z )∈ Ω× [0,T ]× Rd,
+g(ω,t,z ) := sup
+q∈Rd
+(z·q−f(ω,t,q )) = γ
+2|z|2.
+10
+===== PAGE 11 =====
+From Briand and Hu [6], we see that for ξ∈ exp(γL), BSDE (3.3) with the above generator g
+admits a unique adapted solution (Yt,Zt)t∈[0,T] such that {exp(γ|Yt|)}t∈[0,T] belongs to class (D),
+and the process Y is the well-known dynamic entropic risk measure of ξ (see El Karoui, Peng and
+Quenez [26]): Yt = 1
+γ ln (E [exp(γξ)|Ft]), t∈ [0,T ]. Thus, from Theorem 3.1 (i), we have
+Ut(ξ) := ess inf
+q∈Q(ξ,f)
+EQq
+[
+ξ + 1
+2γ
+∫ T
+t
+|qs|2ds
+⏐⏐⏐⏐⏐Ft
+]
+= 1
+γ ln E [exp(γξ)|Ft], t ∈ [0,T ]
+for ξ∈∩ µ>0 exp(µL).
+(iv) Deﬁne the core function f as follows: ∀(ω,t,q )∈ Ω× [0,T ]× Rd, f(ω,t,q ) := 1
+2|q|2 for|q|≤ γ;
+otherwise, f(ω,t,q ) := +∞. Then f satisﬁes (A0) and (A4) with ht≡ 0, and has the following
+convex conjugate:∀(ω,t,z )∈ Ω× [0,T ]× Rd,
+g(ω,t,z ) := sup
+q∈Rd
+(z·q−f(ω,t,q )) =
+
+
+
+1
+2|z|2, |z|≤ γ;
+γ|z|− 1
+2γ2, |z|>γ,
+which satisﬁes assumptions (H0) and (H4). Thus, if ξ∈∩ µ>0L exp[µ(lnL)
+1
+2 ], the conclusions in
+Theorem 3.1 (iv) can be applied.
+(v) Deﬁne the core function f as follows: ∀(ω,t,q ) ∈ Ω× [0,T ]× Rd, f(ω,t,q ) := e|q| + ht(ω).
+Then f satisﬁes assumptions (A0) and (A3) with (c,γ,λ ) = (1, 2, 1), and has the following convex
+conjugate:∀(ω,t,z )∈ Ω× [0,T ]× Rd,
+g(ω,t,z ) := sup
+q∈Rd
+(z·q−f(ω,t,q )) =|z|(ln|z|− 1)−ht(ω),
+which satisﬁes assumptions (H0) and (H3). Thus, if ξ +
+∫T
+0 htdt∈∪ µ>0L exp[µ(lnL)3], then the
+conclusions in Theorem 3.1 (iii) can be applied.
+(vi) Deﬁne the core function f as follows: ∀(ω,t,q )∈ Ω× [0,T ]× Rd, f(ω,t,q ) := 1
+4|q|4 +ht(ω). Then
+f satisﬁes assumptions (A0) and (A2) with (α,α∗,γ ) = ( 4
+3, 4,
+3√
+4), and has the following convex
+conjugate:∀(ω,t,z )∈ Ω× [0,T ]× Rd,
+g(ω,t,z ) := sup
+q∈Rd
+(z·q−f(ω,t,q )) = 3
+4|z|
+4
+3−ht(ω),
+which satisﬁes assumptions (H0) and (H2). Thus, if ξ +
+∫T
+0 htdt ∈ ∩µ>0 exp(µL
+1
+2 ), then the
+conclusions in Theorem 3.1 (ii) can be applied.
+(vii) Let d = 1 and deﬁne the core function f as follows: ∀(ω,t,q )∈ Ω× [0,T ]× R,
+f(ω,t,q ) :=
+
+
+
++∞, q < 1;
+q− 1, 1≤q≤ 2;
+1
+4q2, q > 2.
+Then f satisﬁes assumptions (A0) and (A1) with γ = 2 and ht≡ 0, and has the following convex
+conjugate:∀(ω,t,z )∈ Ω× [0,T ]× R,
+g(ω,t,z ) := sup
+q∈Rd
+(z·q−f(ω,t,q )) =
+
+
+
+z, z < 1;
+z2, z ≥ 1,
+11
+===== PAGE 12 =====
+which satisﬁes assumptions (H0) and (H1). Thus, if ξ∈∩ µ>0 exp(µL), then the conclusions in
+Theorem 3.1 (i) can be applied.
+Remark 3.3. We make the following remarks on Theorem 3.1.
+(i) As stated in the introduction, under an extra condition that the core function f takes values in R+
+and is independent of (ω,t ) with f(0) = 0 , the conclusions in (i) and (iv) of Theorem 3.1 have
+been respectively explored in Delbaen, Hu and Bao [17] and Delbaen, Peng and Rosazza Gianin [20]
+for the special case of ξ∈L∞. In other words, (i) and (iv) of Theorem 3.1 strengthens these two
+results by lifting the above extra condition on f and considering possibly unbounded endowments ξ.
+On the other hand, to the best of our knowledge, (ii) and (iii) of Theorem 3.1 is totally new.
+(ii) As stated in the introduction, under an extra condition that the core function f takes values in
+R+ with f(0) = 0 , Theorems 4.5 and 4.6 in Drapeau et al. [24] indicates that if the inﬁmum of
+U0(ξ) in (1.5) is attainable inQ2 deﬁned via (1.6) for each ξ∈A 0(FT ), then the dynamic concave
+utility on A0(FT ) deﬁned via (1.5) has a dual representation as the value process in the unique
+adapted solution to BSDE (1.3). However, generally speaking, it is hard to verify attainability of
+the inﬁmum in (1.5) since the Lq
+T inQ2 is essentially bounded. In Theorem 3.1, regarding to
+four diﬀerent scenarios of (ξ,f ), we use the set Q(ξ,f ) deﬁned via (3.1) instead ofQ2 so that the
+inﬁmum in (3.2) is well-deﬁned and attainable.
+(iii) Theorem 3.1 illustrates that the dual representation, as the value process in the unique solution of
+a BSDE, of several class of dynamic concave utilities holds for unbounded endowments and general
+random core functions, and that the minimizer of the utility can be achieved in suitable set Q(ξ,f ).
+This makes it possible to compute the unbounded dynamic concave utilities via solving the unique
+adapted solution of BSDEs by numerical algorithms such as Monte Carlo method.
+(v) The proof of Theorem 3.1 is enlightened by Delbaen, Hu and Bao [17], Delbaen, Peng and Rosazza
+Gianin [20] and in particular Delbaen, Hu and Richou [18], where the Fenchel-Legendre transform
+of a convex function and the de la Vall´ ee-Poussin theorem play important roles. Moreover, by
+virtue of Young’s inequality and Gronwall’s inequality we propose and prove two useful technical
+propositions via which some core diﬃculties arising in the proof of Theorem 3.1 are successfully
+overcome. See the next section for more details. In addition, from the proof of Theorem 3.1, it can
+be observed that the boundedness assumption on the process (¯qt)t∈[0,T] in (A0) can be appropriately
+weakened in stating (i)-(iii) of Theorem 3.1.
+(v) In Theorem 3.1, the integrability requirements on ξ and
+∫T
+0 htdt are independent of two constants γ
+and c. This brings convenience to the application of Theorem 3.1. In fact, when the core function
+f is given, one can pick proper constants γ and c so that someone of (A1)-(A4) holds for f.
+(vi) The space Lp (p >1) is smaller than the space of ∩µ>0L exp[µ(lnL)
+1
+2 ] and bigger than the space
+of∪µ>0L exp[µ(lnL)1+2λ]. It is interesting to ﬁnd some appropriate growth conditions on the core
+function f, which are weaker than (A4) and stronger than (A3), such that the dual representation
+12
+===== PAGE 13 =====
+in Theorem 3.1 holds for the endowments |ξ| +
+∫T
+0 htdt∈ L2 or|ξ| +
+∫T
+0 htdt∈ Lp (p >1). The
+existence of such conditions remains an open question.
+(vii) If the generator g in BSDE (3.3) also depends on the value process and is decreasing in it, then by
+(3.3) we can deﬁne a cash-subadditive risk measure as in El Karoui and Ravanelli [25]. The dynamic
+cash-subadditive risk measure was studied in Drapeau et al. [24], Rosazza Gianin and Zullino [50]
+and Laeven, Rosazza Gianin and Zullino [44]. Unbounded dynamic convex risk measures (concave
+utilities) with the cash-subadditivity will be one of focuses in our future study.
+4. Proof of Theorem 3.1
+4.1. Two auxiliary propositions
+We ﬁrst establish two auxiliary technical propositions, which are interesting in their own right.
+First of all, let us recall the known Young inequality. Let f : R+→ R+ be a strictly increasing
+continuous function with f(0) = 0, and g be the inverse function of f. Then, we have
+xy≤
+∫ x
+0
+f(s)ds +
+∫ y
+0
+g(s)ds≤xf(x) +yg(y), ∀x,y≥ 0. (4.1)
+Based on this elementary inequality, we easily prove the following
+Proposition 4.1. Letµ,δ >0 be two arbitrarily given positive constants. Then, we have
+xy≤x exp
+(xδ
+µδ
+)
++µy(ln(1 +y))
+1
+δ, ∀x,y≥ 0 (4.2)
+and
+xy≤x exp
+((ln(1 +x))δ
+µδ
+)
++y exp
+(
+µ(ln(1 +y))
+1
+δ
+)
+, ∀x,y≥ 0. (4.3)
+Furthermore, for each q >1 and ε> 0, there exists a constant Cq,ε,µ,δ > 0 depending only on (q,ε,µ,δ )
+such that
+xy≤ε exp
+(qxδ
+µδ
+)
++µy(ln(1 +y))
+1
+δ +Cq,ε,µ,δ, ∀x,y≥ 0 (4.4)
+and in the case of δ >1,
+xy≤ε exp
+(q(ln(1 +x))δ
+µδ
+)
++y exp
+(
+µ(ln(1 +y))
+1
+δ
+)
++Cq,ε,µ,δ, ∀x,y≥ 0. (4.5)
+In particular, we have
+xy≤µ exp
+(x
+µ
+)
++µy ln(1 +y), ∀x,y≥ 0, (4.6)
+and for each q >1, there exists a constant ¯Cµ,q > 0 depending only on (µ,q ) such that
+y exp(x)≤ ¯Cµ,q exp
+(qx2
+µ2
+)
++y exp
+(
+µ
+√
+ln(1 +y)
+)
+, ∀x,y≥ 0. (4.7)
+In addition, for δ >1, we have
+xy≤µxδ + 1
+µ
+1
+δ−1
+yδ∗
+, ∀x,y≥ 0, (4.8)
+whereδ∗ :=δ/(δ− 1) is the conjugate of δ, i.e., 1/δ + 1/δ∗ = 1.
+13
+===== PAGE 14 =====
+Proof. Inequalities (4.2) and (4.3) follow immediately by picking
+f(x) = exp
+(xδ
+µδ
+)
+− 1 and f(x) = exp
+((ln(1 +x))δ
+µδ
+)
+− 1,
+respectively, in (4.1). Observe that for each q >1 and ε> 0, we have
+lim
+x→+∞
+ε exp
+(
+(q−1)xδ
+µδ
+)
+x = +∞, ∀δ >0
+and
+lim
+x→+∞
+ε exp
+(
+(q−1)(ln(1+x))δ
+µδ
+)
+x = +∞, ∀δ >1.
+Then, there exists a constant kq,ε,µ,δ > 0 depending only on (q,µ,δ,ε ) such that for each x≥kq,ε,µ,δ,
+x≤ε exp
+((q− 1)xδ
+µδ
+)
+, ∀δ >0
+and
+x≤ε exp
+((q− 1)(ln(1 +x))δ
+µδ
+)
+, ∀δ >1.
+Thus, the desired inequalities (4.4) and (4.5) follow immediately from (4.2) and (4.3) together with the
+last two inequalities. By picking f(x) = exp(x
+µ)− 1 in (4.1), we have (4.6). Furthermore, note that for
+eachq >1 and x≥ 0, we have 0≤ ln(1 + exp(x))− ln(exp(x)) = ln(1 + exp(−x))≤ ln 2,
+(ln(1 + exp(x)))2≤ (ln 2 +x)2≤
+(
+1 + 2
+q− 1
+)
+(ln 2)2 + q + 1
+2 x2
+and
+exp(x)≤ exp
+(q− 1
+2µ2 x2 + µ2
+2(q− 1)
+)
+.
+By letting exp(x) instead of x and δ = 2 in (4.3), inequality (4.7) follows immediately by picking
+¯Cµ,q := exp
+( µ2
+2(q− 1) + (q + 1)(ln 2)2
+(q− 1)µ2
+)
+.
+Finally, by pickingf(x) =µxδ−1 in (4.1), we get (4.8). The proof is then complete.
+Remark 4.2. We make the following remarks regarding several inequalities in Proposition 4.1.
+(i) Inequality (4.6) can be compared to the well-known Fenchel inequality:
+xy≤ exp(x) +y(lny− 1), ∀x∈ R, ∀y >0. (4.9)
+It is easy to check that the inequality (4.6) plays the same role as (4.9) in [18] and [19].
+(ii) Inequality (4.7) can be compared to the following one
+y exp(x)≤ exp
+(x2
+µ2
+)
++ exp(µ2)y exp
+(
+µ
+√
+ln(1 +y)
+)
+, ∀x∈ R, ∀y≥ 0, ∀µ> 0, (4.10)
+which comes from Lemma 2.4 in Hu and Tang [38]. Note that the claim of µ > γ
+√
+2T for some
+certain positive constantγ >0 is equivalent to that of µ>qγ
+√
+2T for some suitable constant q >1.
+It is not hard to verify that (4.7) plays the same role as (4.10) in [38], [8], [27], [46] and [29].
+14
+===== PAGE 15 =====
+(iii) Inequality (4.8) can be compared to the classical Young inequality
+xy≤ 1
+δxδ + 1
+δ∗yδ∗
+, ∀x,y≥ 0, ∀δ >1. (4.11)
+It seems to be more convenient to use (4.8) than (4.11).
+By Gronwall’s inequality, we have
+Proposition 4.3. Let (qt)t∈[0,T] be an (Ft)-progressively measurableRd-valued process such that P−a.s.,
+∫T
+0 |qs|2ds <+∞. Deﬁne its stochastic exponential by Lq
+t := exp(
+∫t
+0qs· dBs− 1
+2
+∫t
+0|qs|2ds), t∈ [0,T ].
+Then, we have
+E [Lq
+T ln(1 +Lq
+T )]≤ 1
+2 E
+[∫ T
+0
+Lq
+t|qt|2dt
+]
++ ln 2 (4.12)
+and
+E
+[
+Lq
+T [ln(1 +Lq
+T )]
+α∗
+2
+]
+≤Cα,T E
+[∫ T
+0
+Lq
+t|qt|α∗
+dt
+]
++Cα,T, (4.13)
+whereCα,T is a positive constant depending only on (α,T ), and α∗ is the conjugate of α. Furthermore,
+for eachµ,ε> 0, there exists a positive constant ˜Cµ,ε,γ,λ,T > 0 depending only on (µ,ε,γ,λ,T ) such that
+E
+[
+Lq
+T exp
+(
+µ [ln(1 +Lq
+T )]
+1
+1+2λ
+)]
+≤εE
+[∫ T
+0
+Lq
+t exp
+(
+2γ− 1
+λ|qt|
+1
+λ
+)
+dt
+]
++ ˜Cµ,ε,γ,λ,T. (4.14)
+Proof. It suﬃces to consider the case that those terms in the right hand side of (4.12)-(4.14) are ﬁnite.
+Note that
+dLq
+t =Lq
+tqt· dBt, t∈ [0,T ]. (4.15)
+We ﬁrst verify (4.12). Deﬁne the test function l(x) =x ln(1 +x), x> 0. Then, for x> 0, we have
+l′(x) = ln(1 +x) + x
+1 +x > 0 and 0 <l′′(x) = 1
+1 +x + 1
+(1 +x)2 < 1
+x.
+It then follows from Itˆ o’s formula that, in view of (4.15),
+dl(Lq
+t ) =l′(Lq
+t )Lq
+tqt· dBt + 1
+2l′′(Lq
+t )(Lq
+t )2|qt|2dt≤l′(Lq
+t )Lq
+tqt· dBt + 1
+2Lq
+t|qt|2dt, t∈ [0,T ]. (4.16)
+For eachn≥ 1, deﬁne the following (Ft)-stopping time:
+τn := inf{t≥ 0 :
+∫ t
+0
+(l′(Lq
+s)Lq
+s)2|qs|2ds≥n}∧ T.
+Since ∫ T
+0
+(l′(Lq
+s)Lq
+s)2|qs|2ds≤ sup
+t∈[0,T]
+(l′(Lq
+t )Lq
+t )2
+∫ T
+0
+|qs|2ds< +∞ P−a.s.,
+it follows that τn→T as n tends to inﬁnity. By (4.16) we deduce that for each n≥ 1,
+E[l(Lq
+τn)]− ln 2≤ 1
+2 E
+[∫ τn
+0
+Lq
+t|qt|2dt
+]
+.
+By sending n to inﬁnity in the last inequality and using Fatou’s lemma, we can easily obtain (4.12).
+We now prove (4.13). Deﬁne the test function ¯l(x) = (e+x)[ln(e+x)]
+α∗
+2 , x∈ R+. Then, for x∈ R+,
+we have
+¯l′(x) = [ln(e +x)]
+α∗
+2 + α∗
+2 [ln(e +x)]
+α∗
+2−1 > 0
+15
+===== PAGE 16 =====
+and
+0< ¯l′′(x) = α∗
+2 [ln(e +x)]
+α∗
+2−1 1
+e +x + α∗(α∗− 2)
+4 [ln(e +x)]
+α∗
+2−2 1
+e +x < (α∗)2
+4
+[ln(e +x)]
+α∗
+2−1
+x .
+Furthermore, forx,y∈ R+, by Young’s inequality we get
+[ln(e +x)]
+α∗
+2−1y2 =
+(
+[ln(e +x)]
+α∗
+2
+)α∗ −2
+α∗ (
+yα∗) 2
+α∗
+≤ α∗− 2
+α∗ [ln(e +x)]
+α∗
+2 + 2
+α∗yα∗
+.
+It then follows from Itˆ o’s formula that for eacht∈ [0,T ],
+d¯l(Lq
+t ) = ¯l′(Lq
+t )Lq
+tqt· dBt + 1
+2
+¯l′′(Lq
+t )(Lq
+t )2|qt|2dt
+≤ ¯l′(Lq
+t )Lq
+tqt· dBt +Lq
+t
+(1
+8α∗(α∗− 2)[ln(e +Lq
+t )]
+α∗
+2 + α∗
+4|qt|α∗)
+dt
+≤ ¯l′(Lq
+t )Lq
+tqt· dBt +
+(1
+8α∗(α∗− 2)¯l(Lq
+t ) +α∗
+4 Lq
+t|qt|α∗)
+dt.
+(4.17)
+For eachn≥ 1, deﬁne the following (Ft)-stopping time:
+τn := inf{t≥ 0 :
+∫ t
+0
+(¯l′(Lq
+s)Lq
+s
+)2
+|qs|2ds≥n}∧ T.
+Since ∫ T
+0
+(¯l′(Lq
+s)Lq
+s
+)2
+|qs|2ds≤ sup
+t∈[0,T]
+(¯l′(Lq
+t )Lq
+t
+)2
+∫ T
+0
+|qs|2ds< +∞ P−a.s.,
+it follows that τn→T as n tends to inﬁnity. By (4.17), we deduce that for each n≥ 1 and t∈ [0,T ],
+E[¯l(Lq
+t∧τn)]−e ≤ 1
+8α∗(α∗− 2)E
+[∫ t∧τn
+0
+¯l(Lq
+s)ds
+]
++ α∗
+4 E
+[∫ t∧τn
+0
+Lq
+s|qs|α∗
+ds
+]
+≤ 1
+8α∗(α∗− 2)
+∫ t
+0
+E[¯l(Lq
+s∧τn)]ds + α∗
+4 E
+[∫ T
+0
+Lq
+s|qs|α∗
+ds
+]
+.
+Applying Gronwall’s inequality to the last inequality yields that for each n≥ 1,
+E[¯l(Lq
+t∧τn)]≤
+(
+α∗
+4 E
+[∫ T
+0
+Lq
+s|qs|α∗
+ds
+]
++e
+)
+exp
+(1
+8α∗(α∗− 2)t
+)
+, t∈ [0,T ].
+By letting t = T and sending n to inﬁnity in the last inequality, and then by using Fatou’s lemma, we
+can obtain the desired inequality (4.13).
+Finally, we verify (4.14). Givenµ> 0 and deﬁne the test function˜l(x) = (˜k+x) exp
+(
+µ[ln(˜k +x)]
+1
+1+2λ
+)
+, x∈
+R+, where ˜k is a ﬁxed positive constant large enough such that for x∈ R+,
+˜l′(x) = ˜l(x)
+µ
+1+2λ + [ln(˜k +x)]
+2λ
+1+2λ
+(˜k +x)[ln(˜k +x)]
+2λ
+1+2λ
+> 0
+and
+0< ˜l′′(x) = ˜l(x)
+µ
+1+2λ
+[
+ln(˜k +x) + µ
+1+2λ[ln(˜k +x)]
+1
+1+2λ− 2λ
+1+2λ
+]
+(˜k +x)2[ln(˜k +x)]
+1+4λ
+1+2λ
+< 2µ
+1 + 2λ
+exp
+(
+µ[ln(˜k +x)]
+1
+1+2λ
+)
+x[ln(˜k +x)]
+2λ
+1+2λ
+.
+(4.18)
+Furthermore, it follows from (4.2) with ( µ,δ ) = (γ2, 1
+2λ) that there exists a positive constant ¯kλ,γ de-
+pending only on λ such that for x> 1 and y≥ 0,
+xy≤y exp
+(
+γ− 1
+λy
+1
+2λ
+)
++γ2x[ln(1 +x)]2λ≤ 2γ2x(lnx)2λ +y exp
+(
+γ− 1
+λy
+1
+2λ
+)
++ ¯kλ,γ,
+16
+===== PAGE 17 =====
+and then for x,y∈ R+ we have, in view of ˜k being large enough,
+exp
+(
+µ[ln(˜k +x)]
+1
+1+2λ
+)
+[ln(˜k +x)]
+2λ
+1+2λ
+y2 ≤ 2γ2
+exp
+(
+µ[ln(˜k +x)]
+1
+1+2λ
+)
+[ln(˜k +x)]
+2λ
+1+2λ
+(
+µ[ln(˜k +x)]
+1
+1+2λ
+)2λ
++y2 exp
+(
+γ− 1
+λy
+1
+λ
+)
++ ¯kλ,γ
+= 2 γ2µ2λ exp
+(
+µ[ln(˜k +x)]
+1
+1+2λ
+)
++y2 exp
+(
+γ− 1
+λy
+1
+λ
+)
++ ¯kλ,γ.
+(4.19)
+It then follows from Itˆ o’s formula together with (4.18) and (4.19) that for eacht∈ [0,T ],
+d˜l(Lq
+t ) = ˜l′(Lq
+t )Lq
+tqt· dBt + 1
+2
+˜l′′(Lq
+t )(Lq
+t )2|qt|2dt≤ ˜l′(Lq
+t )Lq
+tqt· dBt
++ µLq
+t
+1 + 2λ
+(
+2γ2µ2λ exp
+(
+µ[ln(k +Lq
+t )]
+1
+1+2λ
+)
++|qt|2 exp
+(
+γ− 1
+λ|qt|
+1
+λ
+)
++ ¯kλ,γ
+)
+dt
+≤ ˜l′(Lq
+t )Lq
+tqt· dBt + µ
+1 + 2λ
+(
+2γ2µ2λ˜l(Lq
+t ) +Lq
+t|qt|2 exp
+(
+γ− 1
+λ|qt|
+1
+λ
+)
++Lq
+t ¯kλ,γ
+)
+dt.
+(4.20)
+Forn≥ 1, deﬁne the following (Ft)-stopping time
+τn := inf{t≥ 0 :
+∫ t
+0
+(
+˜l′(Lq
+s)Lq
+s
+)2
+|qs|2ds≥n}∧ T.
+Since ∫ T
+0
+(
+˜l′(Lq
+s)Lq
+s
+)2
+|qs|2ds≤ sup
+t∈[0,T]
+(
+˜l′(Lq
+t )Lq
+t
+)2∫ T
+0
+|qs|2ds< +∞ P−a.s.,
+it follows that τn→T as n tends to inﬁnity. We deduce from (4.20) that for n≥ 1 and t∈ [0,T ],
+E[˜l(Lq
+t∧τn)]− ˜k exp
+(
+µ(ln ˜k)
+1
+1+2λ
+)
+≤ 2γ2µ2λ+1
+1 + 2λ E
+[∫ t∧τn
+0
+˜l(Lq
+s)ds
+]
++ µ
+1 + 2λ E
+[∫ t∧τn
+0
+Lq
+s|qs|2 exp
+(
+γ− 1
+λ|qs|
+1
+λ
+)
+ds
+]
++ µ¯kλ,γT
+1 + 2λ
+≤ 2γ2µ2λ+1
+1 + 2λ
+∫ t
+0
+E
+[
+˜l(Lq
+s∧τn)
+]
+ds + µ
+1 + 2λ E
+[∫ T
+0
+Lq
+s|qs|2 exp
+(
+γ− 1
+λ|qs|
+1
+λ
+)
+ds
+]
++ µ¯kλ,γT
+1 + 2λ.
+Applying Gronwall’s inequality to the last inequality, we have for each n≥ 1,
+E[˜l(Lq
+t∧τn)]≤
+(
+µ
+1 + 2λ E
+[∫ T
+0
+Lq
+s|qs|2 exp
+(
+γ− 1
+λ|qs|
+1
+λ
+)
+ds
+]
++ µ¯kλ,γT
+1 + 2λ + ˜k exp
+(
+µ(ln ˜k)
+1
+1+2λ
+))
+× exp
+(2γ2µ2λ+1
+1 + 2λ t
+)
+, t ∈ [0,T ].
+Letting t =T and sending n to inﬁnity in the last inequality, and then using Fatou’s lemma, we obtain
+that there exists a positive constant Cµ,γ,λ,T > 0 depending only on (µ,γ,λ,T ) such that
+E
+[
+Lq
+T exp
+(
+µ [ln(1 +Lq
+T )]
+1
+1+2λ
+)]
+≤Cµ,γ,λ,T E
+[∫ T
+0
+Lq
+s|qs|2 exp
+(
+γ− 1
+λ|qs|
+1
+λ
+)
+ds
+]
++Cµ,γ,λ,T. (4.21)
+Since for ε> 0,
+lim
+x→+∞
+ε exp
+(
+γ− 1
+λ|x|
+1
+λ
+)
+Cµ,γ,λ,Tx2 = +∞,
+there exists a positive constant ¯Cε,µ,γ,λ,T > 0 depending only on (ε,µ,γ,λ,T ) such that for x∈ R+,
+Cµ,γ,λ,T x2 exp
+(
+γ− 1
+λ|x|
+1
+λ
+)
+≤ε exp
+(
+2γ− 1
+λ|x|
+1
+λ
+)
++ ¯Cε,µ,γ,λ,T. (4.22)
+The inequality (4.14) follows immediately by combining (4.21) and (4.22). The proof is complete.
+17
+===== PAGE 18 =====
+4.2. Proof of Assertion (i) of Theorem 3.1
+Assume that the core function f satisﬁes (A0) and (A1), and that
+|ξ| +
+∫ T
+0
+htdt∈
+⋂
+µ>0
+exp(µL). (4.23)
+First of all, we show that (¯qt)t∈[0,T]∈Q (ξ,f ), and then the spaceQ(ξ,f ) is nonempty. Indeed, since the
+process (¯qt)t∈[0,T] is bounded, the stochastic exponentialL¯q
+t := exp(
+∫t
+0 ¯qs·dBs− 1
+2
+∫t
+0|¯qs|2ds), t∈ [0,T ] is
+a uniformly integrable martingale, which has moments of any order. From (A0) and (A1) we can verify
+that dP× dt−a.e.,|f(t, ¯qt)|≤ ht, and then by (4.23) and the fact that ∩µ>0 exp(µL)⊂L2,
+EQ¯q
+[
+|ξ| +
+∫ T
+0
+(hs +|f(s, ¯qs)|)ds
+]
+≤ 2EQ¯q
+[
+|ξ| +
+∫ T
+0
+hsds
+]
+= 2E
+[(
+|ξ| +
+∫ T
+0
+hsds
+)
+L¯q
+T
+]
+≤ 2
+
+
+E
+
+
+(
+|ξ| +
+∫ T
+0
+hsds
+)2
+
+
+
+
+1
+2
+{
+E
+[(
+L¯q
+T
+)2]} 1
+2
+< +∞.
+(4.24)
+Hence, (¯qt)t∈[0,T]∈Q (ξ,f ).
+In the sequel, by (A1) we deduce that d P× dt−a.e., for each z∈ Rd,
+g(ω,t,z ) = sup
+q∈Rd
+{z·q−f(ω,t,q )}≤ sup
+q∈Rd
+{
+z·q− 1
+2γ|q|2 +ht(ω)
+}
+≤ γ
+2|z|2 +ht(ω),
+which together with (3.5) yields that the generatorg deﬁned in (3.4) satisﬁes assumptions (H0) and (H1)
+with ¯ht =ht +k2/(2γ). It then follows from (i) of Proposition 2.3 and (4.23) that BSDE (3.3) admits a
+unique adapted solution (Yt,Zt)t∈[0,T] such that
+sup
+t∈[0,T]
+|Yt| +
+∫ T
+0
+htdt∈
+⋂
+µ>0
+exp(µL). (4.25)
+To show the dual representation, we need to further verify that Ut(ξ) =Yt for each t∈ [0,T ], where
+Ut(ξ) is deﬁned in (3.2). We ﬁrst prove that for each ( qt)t∈[0,T]∈Q (ξ,f ), it holds that
+EQq
+[
+ξ +
+∫ T
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+≥Yt, t∈ [0,T ]. (4.26)
+According to (A0) and (3.4), by the dual representation of a convex function, we know that
+f(ω,t,q ) = sup
+z∈Rd
+(z·q−g(ω,t,z )), ∀(ω,t,q )∈ Ω× [0,T ]× Rd. (4.27)
+For eachn≥ 1 and t∈ [0,T ], deﬁne the following stopping time:
+τt
+n := inf{s≥t :
+∫ s
+t
+|Zu|2du≥n}∧ T. (4.28)
+It follows from (3.3) and (4.27) that for each n≥ 1,
+Yt = Yτtn−
+∫ τt
+n
+t
+g(s,Zs)ds +
+∫ τt
+n
+t
+Zs· dBs
+= Yτtn +
+∫ τt
+n
+t
+(Zs·qs−g(s,Zs))ds +
+∫ τt
+n
+t
+Zs· dBq
+s
+≤ Yτtn +
+∫ τt
+n
+t
+f(s,qs)ds +
+∫ τt
+n
+t
+Zs· dBq
+s, t∈ [0,T ],
+(4.29)
+18
+===== PAGE 19 =====
+where the shifted Brownian motion Bq
+t :=Bt−
+∫t
+0qsds, t∈ [0,T ] is a standard d-dimensional Brownian
+motion under the new probability measure Qq in view of Girsanov’s theorem. Taking the mathematical
+expectation conditioned onFt with respect to Qq in the last inequality, we obtain that for each n≥ 1,
+Yt≤ EQq
+[
+Yτtn +
+∫ τt
+n
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ]. (4.30)
+On the other hand, by (A1) and (3.1) we have
+1
+2γ E
+[∫ T
+0
+Lq
+t|qt|2dt
+]
+= 1
+2γ EQq
+[∫ T
+0
+|qt|2dt
+]
+≤ EQq
+[∫ T
+0
+(ht +|f(t,qt)|)dt
+]
+< +∞,
+which together with (4.12) yields that E[Lq
+T ln(1 +Lq
+T )] < +∞, and then, in view of (4.6) with µ = 1
+and (4.25), we have
+EQq
+[
+sup
+t∈[0,T]
+|Yt|
+]
+= E
+[(
+sup
+t∈[0,T]
+|Yt|
+)
+Lq
+T
+]
+≤ E
+[
+exp
+(
+sup
+t∈[0,T]
+|Yt|
+)]
++ E [Lq
+T ln(1 +Lq
+T )]< +∞.
+Thus, the desired assertion (4.26) follows by sending n to inﬁnity in (4.30) and applying Lebesgue’s
+dominated convergence theorem.
+Next, we set ˜qs∈∂g(s,Zs) for each s∈ [0,T ] and prove that (˜qt)t∈[0,T]∈Q (ξ,f ) and
+Yt = EQ˜q
+[
+ξ +
+∫ T
+t
+f(s, ˜qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ]. (4.31)
+Since f(s, ˜qs) =Zs· ˜qs−g(s,Zs), by (A1) we have for each s∈ [0,T ],
+g(s,Zs)≤Zs· ˜qs− 1
+2γ|˜qs|2 +hs≤γ|Zs|2 + 1
+4γ|˜qs|2− 1
+2γ|˜qs|2 +hs =γ|Zs|2− 1
+4γ|˜qs|2 +hs,
+and then ∫ T
+0
+|˜qs|2ds≤ 4γ
+∫ T
+0
+(
+γ|Zs|2 +hs−g(s,Zs)
+)
+ds< +∞.
+Moreover, for each n≥ 1, deﬁne the following stopping time:
+σn := inf{t≥ 0 :
+∫ t
+0
+(
+|Zs|2 +|˜qs|2)
+ds≥n}∧ T. (4.32)
+and deﬁne
+L˜q
+t := exp
+(∫ t
+0
+˜qs· dBs− 1
+2
+∫ t
+0
+|˜qs|2ds
+)
+, t∈ [0,T ] and dQ˜q
+n
+dP :=L˜q
+σn.
+Then, Q˜q
+n is a probability measure on (Ω ,FT ) equivalent to P for each n≥ 1. Letting qs = ˜qs1[0,σn](s)
+in (4.12) of Proposition 4.3, we obtain that for each n≥ 1,
+E
+[
+L˜q
+σn ln(1 +L˜q
+σn)
+]
+≤ 1
+2 E
+[∫ σn
+0
+L˜q
+t|˜qt|2dt
+]
++ ln 2. (4.33)
+Note that f(s, ˜qs) =Zs· ˜qs−g(s,Zs). By using a similar argument to (4.29) and (4.30), we can obtain
+that for each n≥ 1,
+Y0 = EQ˜q
+n
+[
+Yσn +
+∫ σn
+0
+f(s, ˜qs)ds
+]
+. (4.34)
+19
+===== PAGE 20 =====
+On the other hand, by (A1), (4.6) with µ = 1
+2γ and (4.33), we deduce that
+EQ˜q
+n
+[
+Yσn +
+∫ σn
+0
+f(s, ˜qs)ds
+]
+≥− E
+[(
+|Yσn| +
+∫ σn
+0
+hsds
+)
+L˜q
+σn
+]
++ 1
+2γ E
+[(∫ σn
+0
+|˜qs|2ds
+)
+L˜q
+σn
+]
+≥− 1
+2γ E
+[
+exp
+{
+2γ
+(
+|Yσn| +
+∫ σn
+0
+hsds
+)}]
+− 1
+2γ E
+[
+L˜q
+σn ln
+(
+1 +L˜q
+σn
+)]
++ 1
+2γ E
+[∫ σn
+0
+L˜q
+s|˜qs|2ds
+]
+≥− 1
+2γ E
+[
+exp
+{
+2γ
+(
+sup
+t∈[0,T]
+|Yt| +
+∫ T
+0
+hsds
+)}]
++ 1
+4γ E
+[∫ σn
+0
+L˜q
+s|˜qs|2ds
+]
+− ln 2
+2γ .
+(4.35)
+In view of (4.25), (4.34) and (4.35), there exists a positive constant C >0 independent of n such that
+supn≥1 E[
+∫σn
+0 L˜q
+s|˜qs|2ds]≤C and then, in view of (4.33),
+sup
+n≥1
+E
+[
+L˜q
+σn ln(1 +L˜q
+σn)
+]
+≤ C
+2 + ln 2< +∞. (4.36)
+According to the de La Vall´ ee-Poussin lemma and the last inequality, we deduce that the random variable
+sequence (L˜q
+σn)∞
+n=1 is uniformly integrable, and then E[L˜q
+T ] = 1, so (L˜q
+t )t∈[0,T] is a uniformly integrable
+martingale. Furthermore, by applying Fatou’s lemma and (4.36), we obtain
+E
+[
+L˜q
+T ln(1 +L˜q
+T )
+]
+≤ lim inf
+n→∞
+E
+[
+L˜q
+σn ln(1 +L˜q
+σn)
+]
+< +∞. (4.37)
+To show that (˜qt)t∈[0,T]∈Q (ξ,f ), we have to prove that
+EQ˜q
+[
+|ξ| +
+∫ T
+0
+(hs +|f(s, ˜qs)|) ds
+]
+< +∞. (4.38)
+Indeed, by (A1), (4.6) with µ = 1, (4.23) and (4.37) we have
+EQ˜q
+[
+|ξ| +
+∫ T
+0
+(hs +f−(s, ˜qs)) ds
+]
+≤ 2EQ˜q
+[
+|ξ| +
+∫ T
+0
+hs ds
+]
+≤ 2E
+[
+exp
+(
+|ξ| +
+∫ T
+0
+hs ds
+)]
++ 2E
+[
+L˜q
+T ln(1 +L˜q
+T )
+]
+< +∞.
+(4.39)
+By a similar computation to (4.29) and (4.30), we deduce that for each n≥ 1,
+Yt = EQ˜q
+[
+Yτtn +
+∫ τt
+n
+t
+f(s, ˜qs) ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ]. (4.40)
+Then, in view of (4.40) with t = 0, (4.39), (4.6) with µ = 1, (4.25) and (4.37),
+sup
+n≥1
+EQ˜q
+[∫ τ0
+n
+0
+f+(s, ˜qs) ds
+]
+≤ EQ˜q
+[∫ T
+0
+f−(s, ˜qs) ds
+]
++|Y0| + EQ˜q
+[
+sup
+t∈[0,T]
+|Yt|
+]
+< +∞,
+which together with Fatou’s lemma and (4.39) yields (4.38). Sending n to inﬁnity in (4.40) and applying
+Lebesgue’s dominated convergence theorem, we get (4.31).
+Finally, note that Ut(ξ) =Yt for each t∈ [0,T ]. According to the existence and uniqueness of BSDE
+(3.3) and the related comparison theorem, we easily verify that the operator {Ut(·), t∈ [0,T ]} deﬁned
+via (3.2) satisﬁes (i)-(iv) in the introduction and then constitutes a dynamic concave utility deﬁned on
+∩µ>0 exp(µL). See for example the proof of Theorem 2.16 in Fan, Hu and Tang [29] for more details.
+20
+===== PAGE 21 =====
+4.3. Proof of Assertion (ii) of Theorem 3.1
+Assume that the core function f satisﬁes (A0) and (A2), and that
+|ξ| +
+∫ T
+0
+htdt∈
+⋂
+µ>0
+exp(µL
+2
+α∗ ). (4.41)
+First of all, according to assumptions (A0) and (A2) together with (4.24), (4.41) and the fact that
+∩µ>0 exp(µL
+2
+α∗ )⊂L2, we can deduce that (¯qt)t∈[0,T]∈Q (ξ,f ), and then the spaceQ(ξ,f ) is nonempty.
+In the sequel, by (A2), (3.4) and (4.8) with µ =γ andδ =α we deduce that dP× dt−a.e.,∀z∈ Rd,
+g(ω,t,z ) = sup
+q∈Rd
+{z·q−f(ω,t,q )}≤ sup
+q∈Rd
+{
+z·q−γ− 1
+α−1|q|α∗
++ht(ω)
+}
+≤γ|z|α +ht(ω),
+which together with (3.5) and (4.8) with µ = γ yields that the generator g deﬁned in (3.4) satisﬁes
+assumptions (H0) and (H2) with ¯ht = ht +γ− 1
+α−1kα∗
+. It then follows from (ii) of Proposition 2.3 and
+(4.41) that BSDE (3.3) admits a unique adapted solution ( Yt,Zt)t∈[0,T] such that
+sup
+t∈[0,T]
+|Yt| +
+∫ T
+0
+htdt∈
+⋂
+µ>0
+exp(µL
+2
+α∗ ). (4.42)
+To show the dual representation, we need to further verify that Ut(ξ) =Yt for each t∈ [0,T ], where
+Ut(ξ) is deﬁned in (3.2). We ﬁrst prove that for each ( qt)t∈[0,T]∈Q (ξ,f ), it holds that
+EQq
+[
+ξ +
+∫ T
+t
+f(s,qs) ds
+⏐⏐⏐⏐⏐Ft
+]
+≥Yt, t∈ [0,T ]. (4.43)
+In view of (A0), (3.3) and (3.4), the same computation to those among (4.27)-(4.30) yields that for each
+n≥ 1,
+Yt≤ EQq
+[
+Yτtn +
+∫ τt
+n
+t
+f(s,qs) ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ], (4.44)
+where the stopping time τt
+n is deﬁned in (4.28). On the other hand, by (A2) and (3.1) we have
+γ− 1
+α−1 E
+[∫ T
+0
+Lq
+t|qt|α∗
+dt
+]
+=γ− 1
+α−1 EQq
+[∫ T
+0
+|qt|α∗
+dt
+]
+≤ EQq
+[∫ T
+0
+(ht +|f(t,qt)|)dt
+]
+< +∞,
+which together with (4.13) yields that E [Lq
+T [ln(1 +Lq
+T )]
+α∗
+2 ]< +∞, and then, in view of (4.42) and (4.4)
+with (ε,q,µ,δ ) = (1, 2, 1, 2
+α∗ ), we have
+EQq
+[
+sup
+t∈[0,T]
+|Yt|
+]
+= E
+[(
+sup
+t∈[0,T]
+|Yt|
+)
+Lq
+T
+]
+≤ E
+
+exp
+
+
+2
+(
+sup
+t∈[0,T]
+|Yt|
+) 2
+α∗
+
+
+
+
+ + E
+[
+Lq
+T [ln(1 +Lq
+T )]
+α∗
+2
+]
++ ˜Cα < +∞,
+where ˜Cα is a positive constant depending only on α. Thus, the desired assertion (4.43) follows by
+sending n to inﬁnity in (4.44) and applying Lebesgue’s dominated convergence theorem.
+Next, we set ˜qs∈∂g(s,Zs) for each s∈ [0,T ] and prove that (˜qt)t∈[0,T]∈Q (ξ,f ) and
+Yt = EQ˜q
+[
+ξ +
+∫ T
+t
+f(s, ˜qs) ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ]. (4.45)
+21
+===== PAGE 22 =====
+Sincef(s, ˜qs) =Zs· ˜qs−g(s,Zs), by (A2) and (4.8) withµ = 2α−1γ andδ =α we have for eachs∈ [0,T ],
+g(s,Zs)≤Zs· ˜qs−γ− 1
+α−1|˜qs|α∗
++hs≤ 2α−1γ|Zs|α + 1
+2γ− 1
+α−1|˜qs|α∗
+−γ− 1
+α−1|˜qs|α∗
++hs,
+and then, in view of the basic assumption of 1 <α< 2<α∗,
+∫ T
+0
+|˜qs|2ds≤
+∫ T
+0
+(1 +|˜qs|α∗
+) ds≤T + 2γ
+1
+α−1
+∫ T
+0
+[
+2α−1γ(1 +|Zs|2) +hs−g(s,Zs)
+]
+ds< +∞.
+Moreover, by letting qs = ˜qs1[0,σn](s) in (4.13) of Proposition 4.3, we can conclude that there exists a
+positive constant Cα,T depending only on (α,T ) such that for each n≥ 1,
+E
+[
+L˜q
+σn
+[
+ln(1 +L˜q
+σn)
+]α∗
+2
+]
+≤Cα,T E
+[∫ σn
+0
+L˜q
+t|˜qt|α∗
+dt
+]
++Cα,T, (4.46)
+where the stopping time σn is deﬁned in (4.32). In view of (3.3) together with the fact that f(s, ˜qs) =
+Zs· ˜qs−g(s,Zs), by an identical analysis to (4.34) we obtain that for each n≥ 1,
+Y0 = EQ˜q
+n
+[
+Yσn +
+∫ σn
+0
+f(s, ˜qs) ds
+]
+. (4.47)
+On the other hand, applying assumption (A2), inequality (4.4) with
+(ε,q,δ,µ ) = (1, 2, 2
+α∗, 1
+2C−1
+α,Tγ− 1
+α−1 )
+and inequality (4.46), we obtain that there exists a ¯Cα,γ,T > 0 depending only on (α,γ,T ) such that
+EQ˜q
+n
+[
+Yσn +
+∫ σn
+0
+f(s, ˜qs) ds
+]
+≥− E
+[(
+|Yσn| +
+∫ σn
+0
+hsds
+)
+L˜q
+σn
+]
++γ− 1
+α−1 E
+[(∫ σn
+0
+|˜qs|α∗
+ds
+)
+L˜q
+σn
+]
+≥− E
+[
+exp
+{
+2(2γ
+1
+α−1Cα,T )
+2
+α∗
+(
+|Yσn| +
+∫ σn
+0
+hsds
+) 2
+α∗
+}]
+− ¯Cα,γ,T
+−1
+2γ− 1
+α−1C−1
+α,T E
+[
+L˜q
+σn
+[
+ln
+(
+1 +L˜q
+σn
+)]α∗
+2
+]
++γ− 1
+α−1 E
+[∫ σn
+0
+L˜q
+s|qs|α∗
+ds
+]
+≥− E
+
+exp
+
+
+2(2γ
+1
+α−1Cα,T )
+2
+α∗
+(
+sup
+t∈[0,T]
+|Yt| +
+∫ T
+0
+hs ds
+) 2
+α∗
+
+
+
+
+
++1
+2γ− 1
+α−1 E
+[∫ σn
+0
+L˜q
+s|qs|α∗
+ds
+]
+− ¯Cα,γ,T− 1
+2γ− 1
+α−1.
+(4.48)
+In view of (4.42) and (4.46)-(4.48), by an identical analysis to (4.37) we can conclude that the process
+(L˜q
+t )t∈[0,T] is a uniformly integrable martingale, and
+E
+[
+L˜q
+T
+[
+ln(1 +L˜q
+T )
+]α∗
+2
+]
+≤ lim inf
+n→∞
+E
+[
+L˜q
+σn
+[
+ln(1 +L˜q
+σn)
+]α∗
+2
+]
+< +∞. (4.49)
+To show that (˜qt)t∈[0,T]∈Q (ξ,f ), we have to prove that
+EQ˜q
+[
+|ξ| +
+∫ T
+0
+(hs +|f(s, ˜qs)|) ds
+]
+< +∞. (4.50)
+Indeed, by (A2), (4.4) with (ε,q,µ,δ ) = (1, 2, 1, 2
+α∗ ), (4.41) and (4.49), we have
+EQ˜q
+[
+|ξ| +
+∫ T
+0
+(hs +f−(s, ˜qs)) ds
+]
+≤ 2E
+[(
+|ξ| +
+∫ T
+0
+hs ds
+)
+L˜q
+T
+]
+≤ 2E
+
+exp
+
+
+2
+(
+|ξ| +
+∫ T
+0
+hs ds
+) 2
+α∗
+
+
+
+
+ + 2E
+[
+L˜q
+T
+[
+ln(1 +L˜q
+T )
+]α∗
+2
+]
++ 2 ˜Cα < +∞,
+(4.51)
+22
+===== PAGE 23 =====
+where ˜Cα is a positive constant depending only on α. By an identical computation to (4.40), we deduce
+that for each n≥ 1,
+Yt = EQ˜q
+[
+Yτtn +
+∫ τt
+n
+t
+f(s, ˜qs) ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ]. (4.52)
+Then, in view of (4.52) with t = 0, (4.4) with (ε,q,µ,δ ) = (1, 2, 1, 2
+α∗ ), (4.42) and (4.49),
+sup
+n≥1
+EQ˜q
+[∫ τ0
+n
+0
+f+(s, ˜qs) ds
+]
+≤ EQ˜q
+[∫ T
+0
+f−(s, ˜qs) ds
+]
++|Y0| + EQ˜q
+[
+sup
+t∈[0,T]
+|Yt|
+]
+< +∞,
+which together with Fatou’s lemma and (4.51) yields (4.50). Sending n→∞ in (4.52) and applying
+Lebesgue’s dominated convergence theorem, we get (4.45). As proving Theorem 3.1 (i), we complete the
+proof.
+4.4. Proof of Assertion (iii) of Theorem 3.1
+Assume that the core function f satisﬁes (A0) and (A3), and that there exists a positive constant
+¯µ> 0 such that
+|ξ| +
+∫ T
+0
+ht dt∈L exp[¯µ(lnL)1+2λ]. (4.53)
+First of all, according to assumptions (A0) and (A3) together with (4.24), (4.53) and the fact that
+L exp[¯µ(lnL)1+2λ]⊂L2, we can deduce that (¯qt)t∈[0,T]∈Q (ξ,f ), and then the spaceQ(ξ,f ) is nonempty.
+In the sequel, by (A3), (3.4) and (4.4) with ( ε,q,µ,δ ) = (c, 2,γ, 1
+λ) we can deduce that there exists a
+constantCc,γ,λ > 0 depending only on (c,γ,λ ) such that d P× dt−a.e., for each z∈ Rd,
+g(ω,t,z ) = sup
+q∈Rd
+{z·q−f(ω,t,q )}≤ sup
+q∈Rd
+{
+z·q−c exp
+(
+2γ− 1
+λ|q|
+1
+λ
+)
++ht(ω)
+}
+≤ γ|z| (ln(1 +|z|))λ +ht(ω) +Cc,γ,λ,
+which together with (3.5) and (4.4) with ( ε,q,µ,δ ) = (1, 2,γ, 1
+λ) yields that the generator g deﬁned in
+(3.4) satisﬁes assumptions (H0) and (H3) with ¯ht :=ht + exp(2γ− 1
+λ|k|
+1
+λ ) +Cc,γ,λ. It then follows from
+(iii) of Proposition 2.3 and (4.53) that BSDE (3.3) admits a unique adapted solution ( Yt,Zt)t∈[0,T] such
+that for some positive constant ˜µ< ¯µ,
+sup
+t∈[0,T]
+|Yt| +
+∫ T
+0
+ht dt∈L exp[˜µ(lnL)1+2λ]. (4.54)
+To show the dual representation, we need to further verify that Ut(ξ) =Yt for each t∈ [0,T ], where
+Ut(ξ) is deﬁned in (3.2). We ﬁrst prove that for each ( qt)t∈[0,T]∈Q (ξ,f ), it holds that
+EQq
+[
+ξ +
+∫ T
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+≥Yt, t∈ [0,T ]. (4.55)
+In view of (A0), (3.3) and (3.4), a same computation as that from (4.27)-(4.30) yields that for eachn≥ 1,
+Yt≤ EQq
+[
+Yτtn +
+∫ τt
+n
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ], (4.56)
+where the stopping time τt
+n is deﬁned in (4.28). On the other hand, by (A3) and (3.1), we have
+cE
+[∫ T
+0
+Lq
+t exp
+(
+2γ− 1
+λ|qt|
+1
+λ
+)
+dt
+]
+=cEQq
+[∫ T
+0
+exp
+(
+2γ− 1
+λ|qt|
+1
+λ
+)
+dt
+]
+≤ EQq
+[∫ T
+0
+(ht +|f(t,qt)|)dt
+]
+< +∞,
+23
+===== PAGE 24 =====
+which and (4.14) with µ = ˜µ− 1
+1+2λ yield that E[Lq
+T exp{˜µ− 1
+1+2λ [ln(1 +Lq
+T )]
+1
+1+2λ}] < +∞, and then, in
+view of (4.54) and (4.3) with µ = ˜µ and δ = 1
+1+2λ, we have
+EQq
+[
+supt∈[0,T]|Yt|
+]
+= E
+[(
+sup
+t∈[0,T]
+|Yt|
+)
+Lq
+T
+]
+≤ E
+[
+Lq
+T exp
+{
+˜µ− 1
+1+2λ [ln (1 +Lq
+T )]
+1
+1+2λ
+}]
++E
+
+
+(
+sup
+t∈[0,T]
+|Yt|
+)
+exp
+
+
+˜µ
+[
+ln
+(
+1 + sup
+t∈[0,T]
+|Yt|
+)]1+2λ
+
+
+
+< +∞.
+Thus, the desired assertion (4.55) follows by sending n to inﬁnity in (4.56) and applying Lebesgue’s
+dominated convergence theorem.
+Next, we set ˜qs∈∂g(s,Zs) for each s∈ [0,T ] and prove that (˜qt)t∈[0,T]∈Q (ξ,f ) and
+Yt = EQ˜q
+[
+ξ +
+∫ T
+t
+f(s, ˜qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ]. (4.57)
+Since f(s, ˜qs) = Zs· ˜qs−g(s,Zs), by (A3) and (4.4) with ( ε,q,µ,δ ) = (c
+2, 2,γ, 1
+λ) we deduce that there
+exists a constant ¯Cc,γ,λ > 0 depending only on (c,γ,λ ) such that for each s∈ [0,T ],
+g(s,Zs)≤Zs· ˜qs−c exp
+(
+2γ− 1
+λ|˜qs|
+1
+λ
+)
++hs≤γ|Zs| (ln(1 +|Zs|))λ− c
+2 exp
+(
+2γ− 1
+λ|˜qs|
+1
+λ
+)
++hs + ¯Cc,γ,λ,
+and then, in view of the fact that x2≤ c
+2 exp(2γ− 1
+λx
+1
+λ ) + ˜Cc,γ,λ for each x∈ R+ and some constant
+˜Cc,γ,λ > 0 depending only on ( c,γ,λ ), and the fact that x(ln(1 +x))λ≤Kλ +x2 for each x∈ R+ and
+some constant Kλ > 0 depending only on λ,
+∫ T
+0
+|˜qs|2ds ≤ c
+2
+∫ T
+0
+exp
+(
+2γ− 1
+λ|˜qs|
+1
+λ
+)
+ds +T ˜Cc,γ,λ
+≤
+∫ T
+0
+[
+γ(Kλ +|Zs|2) +hs−g(s,Zs)
+]
+ds +T ˜Cc,γ,λ < +∞.
+Moreover, letting qs = ˜qs1[0,σn](s) in (4.14) of Proposition 4.3, we conclude that for each ε >0, there
+exists a positive constant Cε,¯µ,γ,λ,T depending only on (ε, ¯µ,γ,λ,T ) such that for each n≥ 1,
+E
+[
+L˜q
+σn exp
+(
+¯µ− 1
+1+2λ
+[
+ln(1 +L˜q
+σn)
+] 1
+1+2λ
+)]
+≤ε E
+[∫ σn
+0
+L˜q
+s exp
+(
+2γ− 1
+λ|˜qs|
+1
+λ
+)
+ds
+]
++Cε,¯µ,γ,λ,T, (4.58)
+where the stopping time σn is deﬁned in (4.32). In view of (3.3) together with the fact that f(s, ˜qs) =
+Zs· ˜qs−g(s,Zs), by an identical analysis to (4.34) we obtain that for each n≥ 1,
+Y0 = EQ˜q
+n
+[
+Yσn +
+∫ σn
+0
+f(s, ˜qs)ds
+]
+. (4.59)
+On the other hand, by applying assumption (A3), inequality (4.3) with µ = ¯µ and δ = 1
+1+2λ, and
+inequality (4.58) with ε = c
+2, we can conclude that
+EQ˜q
+n
+[
+Yσn +
+∫ σn
+0
+f(s, ˜qs)ds
+]
+≥− E
+[(
+|Yσn| +
+∫ σn
+0
+hsds
+)
+L˜q
+σn
+]
++c E
+[(∫ σn
+0
+exp
+(
+2γ− 1
+λ|˜qs|
+1
+λ
+)
+ds
+)
+L˜q
+σn
+]
+≥− E
+[(
+|Yσn| +
+∫ σn
+0
+hsds
+)
+exp
+{
+¯µ
+[
+ln
+(
+1 +|Yσn| +
+∫ σn
+0
+hsds
+)]1+2λ}]
+(4.60)
+24
+===== PAGE 25 =====
+−E
+[
+L˜q
+σn exp
+{[
+¯µ− 1
+1+2λ ln
+(
+1 +L˜q
+σn
+)] 1
+1+2λ
+}]
++cE
+[∫ σn
+0
+L˜q
+s exp
+(
+2γ− 1
+λ|˜qs|
+1
+λ
+)
+ds
+]
+≥− E
+
+
+(
+sup
+t∈[0,T]
+|Yt| +
+∫ T
+0
+hsds
+)
+exp
+
+
+¯µ
+[
+ln
+(
+1 + sup
+t∈[0,T]
+|Yt| +
+∫ T
+0
+hsds
+)]1+2λ
+
+
+
+
++c
+2 E
+[∫ σn
+0
+L˜q
+s exp
+(
+2γ− 1
+λ|˜qs|
+1
+λ
+)
+ds
+]
+−Cc
+2,¯µ,γ,λ,T.
+In view of (4.54) and (4.58)-(4.60), by an identical analysis to (4.37) we can conclude that the process
+(L˜q
+t )t∈[0,T] is a uniformly integrable martingale, and
+E
+[
+L˜q
+T exp
+(
+¯µ− 1
+1+2λ
+[
+ln(1 +L˜q
+T )
+] 1
+1+2λ
+)]
+< +∞. (4.61)
+To show that (˜qt)t∈[0,T]∈Q (ξ,f ), we have to prove that
+EQ˜q
+[
+|ξ| +
+∫ T
+0
+(hs +|f(s, ˜qs)|)ds
+]
+< +∞. (4.62)
+Indeed, by (A3), (4.3) with µ = ¯µ and δ = 1
+1+2λ, (4.53) and (4.61), we have
+EQ˜q
+[
+|ξ| +
+∫ T
+0
+(hs +f−(s, ˜qs))ds
+]
+≤ 2E
+[(
+|ξ| +
+∫ T
+0
+hsds
+)
+L˜q
+T
+]
+≤ E
+[
+L˜q
+T exp
+(
+¯µ− 1
+1+2λ
+[
+ln(1 +L˜q
+T )
+] 1
+1+2λ
+)]
++E
+[(
+|ξ| +
+∫ σn
+0
+hsds
+)
+exp
+{
+¯µ
+[
+ln
+(
+1 +|ξ| +
+∫ σn
+0
+hsds
+)]1+2λ}]
+< +∞.
+(4.63)
+By an identical computation to (4.40), we deduce that for each n≥ 1,
+Yt = EQ˜q
+[
+Yτtn +
+∫ τt
+n
+t
+f(s, ˜qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ]. (4.64)
+Then, in view of (4.64) with t = 0, (4.3) with µ = ˜µ and δ = 1
+1+2λ, (4.54) and (4.61),
+sup
+n≥1
+EQ˜q
+[∫ τ0
+n
+0
+f+(s, ˜qs)ds
+]
+≤ EQ˜q
+[∫ T
+0
+f−(s, ˜qs)ds
+]
++|Y0| + EQ˜q
+[
+sup
+t∈[0,T]
+|Yt|
+]
+< +∞,
+which together with Fatou’s lemma and (4.63) yields (4.62). Sending n to inﬁnity in (4.64) and applying
+Lebesgue’s dominated convergence theorem, we get (4.57). The rest proof runs as (i) of Theorem 3.1.
+4.5. Proof of Assertion (iv) of Theorem 3.1
+Assume that the core function f satisﬁes (A0) with k≤γ and (A4), and that
+|ξ| +
+∫ T
+0
+htdt∈
+⋂
+¯µ>0
+L exp(¯µ(lnL)
+1
+2 ). (4.65)
+Consider a constant µ>µ 0 :=γ
+√
+2T . First of all, in view of (A4), we have from (3.2) that
+Ut(ξ) := ess inf
+q∈ ¯Q(ξ,f)
+EQq
+[
+ξ +
+∫ T
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ], (4.66)
+25
+===== PAGE 26 =====
+where
+¯Q(ξ,f ) :=
+{
+(Ft)-progressively measurable Rd-valued process (qt)t∈[0,T] :
+dP× dt−a.e., |qt|≤ γ and EQq
+[
+|ξ| +
+∫ T
+0
+(hs +|f(s,qs)|)ds
+]
+< +∞
+with dQq := exp
+(∫ T
+0
+qs· dBs− 1
+2
+∫ T
+0
+|qs|2ds
+)
+dP
+}
+.
+Moreover, we see from [38, Lemma 2.6] that for any ( Ft)-progressively measurable Rd-valued process
+(qt)t∈[0,T] such that|qt|≤ γ, dP× dt−a.e., and for each ¯µ>µ 0, we have
+E
+
+exp
+
+ 1
+¯µ2
+⏐⏐⏐⏐⏐
+∫ T
+t
+qs· dBs
+⏐⏐⏐⏐⏐
+2
+
+⏐⏐⏐⏐⏐⏐
+Ft
+
+≤ 1√
+1− 2γ2
+¯µ2 (T−t)
+< +∞, t∈ [0,T ]. (4.67)
+Next, we show that (¯qt)t∈[0,T]∈ ¯Q(ξ,f ), and then the space ¯Q(ξ,f ) is nonempty. Indeed, from (A0)
+withk≤γ and (A4) we can verify that d P× dt−a.e.,|¯qt|≤ γ and|f(t, ¯qt)|≤ ht, and then according to
+(4.7) with some constant q :=p∈ (1, µ
+µ0
+) and (4.67) with ¯µ = µ√p >µ 0 and t = 0 together with (4.65),
+we deduce that there exists a constant Cµ,p > 0 depending only on (µ,p ) such that
+EQ¯q
+[
+|ξ| +
+∫ T
+0
+(hs +|f(s, ¯qs)|)ds
+]
+≤ 2E
+[(
+|ξ| +
+∫ T
+0
+hsds
+)
+L¯q
+T
+]
+≤ 2E
+[(
+|ξ| +
+∫ T
+0
+hsds
+)
+exp
+(∫ T
+0
+¯qs· dBs
+)]
+≤ 2Cµ,pE
+
+exp
+
+ p
+µ2
+⏐⏐⏐⏐⏐
+∫ T
+0
+¯qs· dBs
+⏐⏐⏐⏐⏐
+2
+
+
+
++2E
+
+
+(
+|ξ| +
+∫ T
+0
+hsds
+)
+exp
+
+
+µ
+vuu√ln
+(
+1 +|ξ| +
+∫ T
+0
+hsds
+)
+
+
+
+< +∞.
+(4.68)
+Hence, (¯qt)t∈[0,T]∈ ¯Q(ξ,f ).
+In the sequel, by (3.4) and (A4) we can deduce that d P× dt−a.e., for each z∈ Rd,
+g(ω,t,z ) = sup
+q∈Rd
+{z·q−f(ω,t,q )}≤ sup
+q∈Rd,|q|≤γ
+{z·q +ht(ω)} =γ|z| +ht(ω),
+which together with (3.5) and the condition of k≤γ yields that the generator g deﬁned in (3.4) satisﬁes
+assumptions (H0) and (H4) with ¯ht = ht. It then follows from (iv) of Proposition 2.3 and (4.65) that
+BSDE (3.3) admits a unique adapted solution ( Yt,Zt)t∈[0,T] such that for each ¯µ> 0,
+the process (|Yt| exp(¯µ
+√
+ln(1 +|Yt|)))t∈[0,T] belongs to class (D). (4.69)
+To show the dual representation, we need to further verify that Ut(ξ) =Yt for each t∈ [0,T ], where
+Ut(ξ) is deﬁned in (4.66). We ﬁrst prove that for each ( qt)t∈[0,T]∈ ¯Q(ξ,f ), it holds that
+EQq
+[
+ξ +
+∫ T
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+≥Yt, t∈ [0,T ]. (4.70)
+26
+===== PAGE 27 =====
+In view of (A0), (3.3) and (3.4), a same computation as that from (4.27)-(4.30) yields that for eachn≥ 1,
+Yt ≤ EQq
+[
+Yτtn +
+∫ τt
+n
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+= E
+[
+Yτtn
+Lq
+τtn
+Lq
+t
+⏐⏐⏐⏐⏐Ft
+]
++ EQq
+[∫ τt
+n
+t
+f(s,qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ],
+(4.71)
+where the stopping time τt
+n is deﬁned in (4.28). According to (4.7) with some constant q :=p∈ (1, µ
+µ0
+)
+and (4.67) with ¯µ = µ
+p > µ0, we can deduce that there exists a constant Cµ,p > 0 depending only on
+(µ,p ) such that for each n≥ 1 and t∈ [0,T ],
+Yτtn
+Lq
+τtn
+Lq
+t
+≤ |Yτtn| exp
+(∫ τt
+n
+t
+qs· dBs
+)
+≤ Cµ,p exp
+
+ p
+µ2
+⏐⏐⏐⏐⏐
+∫ τt
+n
+t
+qs· dBs
+⏐⏐⏐⏐⏐
+2
+ +|Yτtn| exp
+{
+µ
+√
+ln
+(
+1 +|Yτtn|
+)}
+and
+E
+
+
+⏐⏐⏐⏐⏐⏐
+exp
+
+ p
+µ2
+⏐⏐⏐⏐⏐
+∫ τt
+n
+t
+qs· dBs
+⏐⏐⏐⏐⏐
+2
+
+⏐⏐⏐⏐⏐⏐
+p
+ = E
+
+exp
+
+p2
+µ2
+⏐⏐⏐⏐⏐
+∫ τt
+n
+t
+qs· dBs
+⏐⏐⏐⏐⏐
+2
+
+
+
+≤ 1√
+1− 2p2γ2
+µ2 (T−t)
+< +∞,
+which together with (4.69) yield that for each t∈ [0,T ], the sequence of random variables Yτtn
+Lq
+τtn
+Lq
+t
+are
+uniformly integrable. On the other hand, since ( qt)t∈[0,T]∈ ¯Q(ξ,f ), we have
+EQq
+[∫ T
+0
+|f(s,qs)|ds
+]
+< +∞.
+Thus, the desired assertion (4.70) follows immediately by sending n to inﬁnity in (4.71).
+Next, we set ˜qs∈∂g(s,Zs) for each s∈ [0,T ] and prove that (˜qt)t∈[0,T]∈ ¯Q(ξ,f ) and
+Yt = EQ˜q
+[
+ξ +
+∫ T
+t
+f(s, ˜qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ]. (4.72)
+Since f(s, ˜qs) = Zs· ˜qs−g(s,Zs), by (A4) we deduce that d P× dt−a.e.,|˜qt|≤ γ, and by (4.67) we
+obtain that for some constant p∈ (1, µ
+µ0
+),
+E
+
+exp
+
+ p
+µ2
+⏐⏐⏐⏐⏐
+∫ T
+0
+˜qs· dBs
+⏐⏐⏐⏐⏐
+2
+
+
+≤ E
+
+exp
+
+p2
+µ2
+⏐⏐⏐⏐⏐
+∫ T
+0
+˜qs· dBs
+⏐⏐⏐⏐⏐
+2
+
+
+≤ 1√
+1− 2p2γ2
+µ2 (T−t)
+< +∞. (4.73)
+To show that (˜qt)t∈[0,T]∈ ¯Q(ξ,f ), we have to prove that
+EQ˜q
+[
+|ξ| +
+∫ T
+0
+(hs +|f(s, ˜qs)|)ds
+]
+< +∞. (4.74)
+Indeed, by (A4) and (4.7) with q := p together with (4.73) and (4.65) we deduce that there exists a
+27
+===== PAGE 28 =====
+constant ¯Cµ,p > 0 depending only on (µ,p ) such that
+EQ˜q
+[
+|ξ| +
+∫ T
+0
+(hs +f−(s, ˜qs))ds
+]
+≤ 2E
+[(
+|ξ| +
+∫ T
+0
+hsds
+)
+L˜q
+T
+]
+≤ 2E
+[(
+|ξ| +
+∫ T
+0
+hsds
+)
+exp
+(∫ T
+0
+˜qs· dBs
+)]
+≤ 2 ¯Cµ,pE
+
+exp
+
+ p
+µ2
+⏐⏐⏐⏐⏐
+∫ T
+0
+˜qs· dBs
+⏐⏐⏐⏐⏐
+2
+
+
+
++2E
+
+
+(
+|ξ| +
+∫ T
+0
+hsds
+)
+exp
+
+
+µ
+vuu√ln
+(
+1 +|ξ| +
+∫ T
+0
+hsds
+)
+
+
+
+< +∞.
+(4.75)
+By an identical computation to (4.40), we obtain that for each n≥ 1,
+Yt = EQ˜q
+[
+Yτtn +
+∫ τt
+n
+t
+f(s, ˜qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+= E
+[
+Yτtn
+L˜q
+τtn
+L˜q
+t
+⏐⏐⏐⏐⏐Ft
+]
++ EQ˜q
+[∫ τt
+n
+t
+f(s, ˜qs)ds
+⏐⏐⏐⏐⏐Ft
+]
+, t∈ [0,T ].
+(4.76)
+On the other hand, by applying (4.7), (4.69) and (4.73) we deduce that the sequence of random variables
+|Yτtn|L˜q
+τtn
+/L˜q
+t is uniformly integrable for each t∈ [0,T ]. Then, in view of (4.76) with t = 0,
+sup
+n≥1
+EQ˜q
+[∫ τ0
+n
+0
+f+(s, ˜qs)ds
+]
+≤ EQ˜q
+[∫ T
+0
+f−(s, ˜qs)ds
+]
++|Y0| + sup
+n≥1
+E
+[
+|Yτ0n|L˜q
+τ0n
+]
+< +∞,
+which together with Fatou’s lemma and (4.75) yields (4.74). By letting n→∞ in (4.76), we get (4.72).
+The rest proof runs as (i) of Theorem 3.1.
+References
+[1] Artzner P., Delbaen F., Eber J.-M., Heath D., 1999. Coherent measures of risk. Math. Finance 9(3), 203-228.
+[2] Barrieu P. and El Karoui N., 2013. Monotone stability of quadratic semimartingales with applications to unbounded
+general quadratic BSDEs. Ann. Probab. 41 (3B), 1831-1863.
+[3] Beissner P., Lin Q., Riedel F. 2020. Dynamically consistent alpha-maxmin expected utility. Math. Finance 30(3),
+1073-1102.
+[4] Bion-Nadal J., 2008. Dynamic risk measures: Time consistency and risk measures from BMO martingales. Finance
+Stoch. 12, 219-244.
+[5] Bion-Nadal J., 2009. Time consistent dynamic risk processes. Stochastic Process. Appl. 119, 633-654.
+[6] Briand P. and Hu Y., 2006. BSDE with quadratic growth and unbounded terminal value. Probab. Theory Related
+Fields 136 (4), 604-618.
+[7] Briand P. and Hu Y., 2008. Quadratic BSDEs with convex generators and unbounded terminal conditions. Probab.
+Theory Related Fields 141 (3), 543-567.
+[8] Buckdahn R., Hu Y. and Tang S., 2018. Uniqueness of solution to scalar BSDEs with L exp
+(
+µ
+√
+2 log(1 +L)
+)
+-
+integrable terminal values. Electron. Commun. Probab. 23, Paper No. 59, 8pp.
+[9] Castagnoli E., Cattelan G., Maccheroni F., Tebaldi C., Wang R., 2022. Star-shaped risk measures. Oper. Res. 70(5),
+2637-2654.
+[10] Chen Z. and Peng S., 2000. A general downcrossing inequality for g-martingales. Stat. Proba. Lett. 46, 169-175.
+28
+===== PAGE 29 =====
+[11] Cheridito P., Delbaen F. and Kupper M., 2004. Coherent and convex monetary risk measures for bounded c` adl` ag
+processes. Stochastic Process. Appl. 112, 1-22.
+[12] Cheridito P., Delbaen F. and Kupper M., 2005. Coherent and convex monetary risk measures for unbounded c` adl` ag
+processes. Finance Stoch. 9, 369-387 and 10, 427-448.
+[13] Coquet F., Hu Y., Memin J., Peng S., 2002. Filtration consistent nonlinear expectations and related g-expectation,
+Probab. Theory Related Fields 123: 1–27.
+[14] Delbaen F., 2000. Coherent Risk Measures. Lecture Notes, Scuola Normale Superiore, Pisa, Italy.
+[15] Delbaen F., 2002. Coherent risk measures on general probability spaces. In: Sandmann, K., Sch¨ onbucher, P.J. (eds.),
+Advances in Finance and Stochastics, pp. 1-37. Springer, Berlin.
+[16] Delbaen F., 2012. Monetary Utility Functions. Osaka University CSFI Lecture Notes Series, Osaka University Press,
+Osaka, Japan.
+[17] Delbaen F., Hu Y. and Bao X., 2011. Backward SDEs with superquadratic growth. Probab. Theory Related Fields
+150 (24), 145-192.
+[18] Delbaen F., Hu Y. and Richou A., 2011. On the uniqueness of solutions to quadratic BSDEs with convex generators
+and unbounded terminal conditions. Ann. Inst. Henri Poincar´ e Probab. Stat. 47, 559-574.
+[19] Delbaen F., Hu Y. and Richou A., 2015. On the uniqueness of solutions to quadratic BSDEs with convex generators
+and unbounded terminal conditions: the critical case. Discrete Contin. Dyn. Syst. 35 (11), 5273-5283.
+[20] Delbaen F., Peng S. and Rosazza Gianin E., 2010. Representation of the penalty term of dynamic concave utilities.
+Finance Stoch. 14 (3), 449-472.
+[21] Detlefsen K., Scandolo G., 2005. Conditional and dynamic convex risk measures. Finance Stoch. 9, 539-561.
+[22] Duﬃe D. and Epstein L.-G., 1992. Stochastic diﬀerential utility. Econometrica 60, 353-394.
+[23] Drapeau S., Heyne G. and Kupper M., 2013. Minimal supersolutions of convex BSDEs. Ann. Probab. 41(6), 3973-4001.
+[24] Drapeau S., Kupper M., Rosazza Gianin E. and Tangpi L., 2016. Dual representation of minimal supersolutions of
+convex BSDEs. Ann. Inst. Henri Poincar´ e Probab. Stat. 52(2), 868-887.
+[25] El Karoui N. and Ravanelli C., 2009. Cash sub-additive risk measures and interest rate ambiguity. Math. Finance 19,
+561-590.
+[26] El Karoui N., Peng S. and Quenez M.-C., 1997. Backward stochastic diﬀerential equations in ﬁnance. Math. Finance
+7 (1), 1-71.
+[27] Fan S. and Hu Y., 2019. Existence and uniqueness of solution to scalar BSDEs withL exp
+(
+µ
+√
+2 log(1 +L)
+)
+-integrable
+terminal values: the critical case. Electron. Commun. Probab. 24, Paper No. 49, 10pp.
+[28] Fan S. and Hu Y., 2021. Well-posedness of scalar BSDEs with sub-quadratic generators and related PDEs. Stochastic
+Process. Appl., 131, 21-50.
+[29] Fan S., Hu Y. and Tang S., 2023. Existence, uniqueness and comparison theorem on unbounded solutions of scalar
+super-linear BSDEs. Stochastic Process. Appl. 157,335-375.
+[30] Fan S., Hu Y. and Tang S., 2023. A user’s guide to 1D nonlinear backward stochastic diﬀerential equations with
+applications and open problems. arXiv:2309.06233v1 [math.PR].
+[31] F¨ ollmer H. and Penner I., 2006. Convex risk measures and the dynamics of their penalty functions. Stat. Decis. 24,
+61-96.
+[32] F¨ ollmer H. and Schied A., 2002. Convex measures of risk and trading constraints. Finance Stoch. 6, 429-447.
+[33] F¨ ollmer H. and Schied A., 2002. Robust preferences and convex measures of risk. In: Sandmann, K., Sch¨ onbucher,
+P.J. (eds.), Advances in Finance and Stochastics, pp. 39-56. Springer, Berlin.
+[34] Frittelli M. and Rosazza Gianin E., 2002. Putting order in risk measures. Journal of Banking and Finance 26(7),
+1473-1486.
+29
+===== PAGE 30 =====
+[35] Frittelli M. and Rosazza Gianin E., 2004. Dynamic convex risk measures. In: Szeg¨ o, G. (ed.), Risk Measures for the
+21st Century, pp. 227-248. Wiley, New York.
+[36] Hu Y., Imkeller P. and M¨ uller M., 2005. Utility maximization in incomplete markets. Ann. Appl. Probab. 15, 1691-
+1712.
+[37] Hu Y., Ma J., Peng S. and Yao, S., 2008. Representation theorems for quadratic F-consistent nonlinear expectations.
+Stochastic Process. Appl. 118(9), 1518-1551.
+[38] Hu Y. and Tang S., 2018. Existence of solution to scalar BSDEs with L exp
+√
+2
+λ log(1 +L)-integrable terminal values.
+Electron. Commun. Probab. 23, Paper No. 27, 11pp.
+[39] Ji R., Shi X., Wang S., Zhou J., 2019. Dynamic risk measures for processes via backward stochastic diﬀerential
+equations. Insur. Math. Econ. 86, 43-50.
+[40] Jia G., Xia J. and Zhao R. 2020. Monetary risk measures. arXiv:2012.06751.
+[41] Jiang L., 2008. Convexity, translation invariance and subadditivity for g-expectations and related risk measures. Ann.
+Appl. Probab. 18 (1), 245-258.
+[42] Kl¨ oppel S. and Schweizer M., 2007. Dynamic utility indiﬀerence valuation via convex risk measures. Math. Finance
+17, 599-627.
+[43] Kobylanski M., 2000. Backward stochastic diﬀerential equations and partial diﬀerential equations with quadratic
+growth. Ann. Probab. 28 (2), 558-602.
+[44] Laeven R.J.-A., Rosazza Gianin E. and Zullino M., 2023. Dynamic return and star-shaped risk measures via BSDEs.
+arXiv:2307.03447v2 [q-ﬁn.RM].
+[45] Mao T. and Wang R. 2020. Risk aversion in regulatory capital principles. SIAM J. Financial Math. 11(1), 169-200.
+[46] O H., Kim M.-C. and Pak C.-G., 2021. Uniqueness of solution to scalar BSDEs with L exp
+(
+µ0
+√
+2 log(1 +L)
+)
+-
+integrable terminal values: an L1-solution approach. C. R. Math. Acad. Sci. Paris 359 (9), 1085–1095.
+[47] Pardoux E. and Peng S., 1990. Adapted solution of a backward stochastic diﬀerential equation. Syst. Control Lett.
+14 (1), 55-61.
+[48] Peng S., 2004. Nonlinear expectations, nonlinear evaluations and risk measures. In: Frittelli, M., Runggaldier,
+W.(Eds.), Stochastic Methods in Finance. Lecture Notes in Mathematics, vol. 1856. Springer, Berlin, pp. 165-253.
+[49] Rosazza Gianin E., 2006. Risk measures via g-expectations. Insur. Math. Econ. 39, 19-34.
+[50] Rosazza Gianin E. and Zullino M., 2023. Capital allocation for cash-subadditive risk measures: From BSDEs to
+BSVIEs. arXiv:2305.09386v1.
+[51] Smith Z. and Bickel J., 2022. Weighted scoring rules and convex risk measures. Oper. Res. 70(6), 3371-3385.
+[52] Tang S., 2006. Dual representation as stochastic diﬀerential games of backward stochastic diﬀerential equations and
+dynamic evaluations. C. R. Math. Acad. Sci. Paris 342, 773-778.
+[53] Tian D. and Wang X., 2023. Dynamic star-shaped risk measures and g-expectations. arXiv:2305.02481v1 [q-ﬁn.RM].
+30

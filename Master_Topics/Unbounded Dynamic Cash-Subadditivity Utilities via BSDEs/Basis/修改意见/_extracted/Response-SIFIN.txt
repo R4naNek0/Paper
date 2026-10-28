@@ -1,0 +1,149 @@
+
+===== PAGE 1 =====
+Dear Editor Soner and Reviewers,
+Thank you for your careful reading and valuable suggestions. We have revised our paper to incor-
+porate your concerns. All changes, with the exception of minor typo corrections, have been highlighted
+in red in this revision. We would submit our revised version along with our detailed responses, below,
+for your further kind consideration. We are looking forward to hearing from you soon.
+Yours sincerely,
+Shengjun Fan, Ying Hu, Shanjian Tang
+Sep 20, 2026
+Detailed responses to comments from two reviewers and an associate editor
+Thank you for your careful reading and valuable suggestions. We now list all the detailed responses.
+For clarity, your suggestions and comments will be emphasized with label “ •”, and our responses will
+be highlighted in blue with label “ ✓”. The page numbers and equation numbers appearing in the
+responses refer to the revised manuscript.
+Reviewer ♯ 1
+• 1. Utility axioms. SinceQ(ξ;f) depends onξ, concavity ofUt(·) (property (iii), Introduction) is
+not immediate from the variational formula (3.2) alone. The paper settles this at the end of §4.2
+by identifying Ut(·) =Yt and invoking the comparison theorem for BSDE (3.3), with a reference
+to Fan-Hu-Tang [29]. A short, self-contained paragraph explaining why the comparison theorem
+suﬃces to deduce properties (i)-(iv) would remove any doubt for readers unfamiliar with [29].
+✓ Thank you very much for this valuable comment. As suggested, we have provided the detailed
+veriﬁcation of the desired property of Ut(·); see paragraphs 3-6 on page 21 and paragraphs 1-2
+on page 22 for details.
+• 2. Marginal contribution. Proposition 2.3, on which Theorem 3.1 rests, largely assembles the
+authors’ own recent existence-uniqueness results. This is a legitimate and solid foundation, but
+the Introduction could state more explicitly which parts are genuinely new here: the construction
+ofQ(ξ;f), Propositions 4.1/4.3, and the attainability argument of Section 4.
+✓ Thank you very much for this valuable suggestion. As suggested, in the Introduction we have
+more explicitly stated the main contribution of our manuscript; see lines 15-16 on page 5 for
+details.
+1
+===== PAGE 2 =====
+• 3. Assumption (A0) . The bound k on the selection ¯qt is required to satisfy k < γonly in
+scenario (iv) (§4.5), while (i)-(iii) only use k≤γ via (3.5). A short comment on why this bound
+becomes binding precisely in the linear-growth case would help. Similarly, Remark 3.3(v) asserts,
+without argument, that boundedness of ¯q in (A0) can be weakened in (i)-(iii); a precise statement
+of how much weakening is possible would make this veriﬁable.
+✓ Thank you very much for this helpful suggestion. As suggested, we have made appropriate
+revisions. In particular, Assumption (A0) has been adjusted, Remark 3.1 has been added into
+this revision to explain that |¯q·|≤ γ in the case of (iv), and the above-mentioned assertion in
+Remark 3.3 (iv) has been eliminated; see lines 12-13 on page 8, lines 8-10 on page 9, and the
+second paragraph on page 13 for details.
+• 4. Related literature on general penalty terms . The core function f plays the role of a
+penalty term in the dual formulation of robust preferences. Two relevant precedents appear to
+be missing: Faidi-Matoussi-Mnif (2017), whose “consistent time penalty” case uses a quadratic-
+growth generator with the terminal utility UT satisfying E[exp(λ|UT|)] < +∞ for all λ > 0-
+exactly the space∩λ>0 exp(λL) used in Theorem 3.1(i) here, though for a primal control problem
+rather than the dual/attainability question studied in the present paper; and Barrieu-El Karoui’s
+chapter in Carmona’s Indiﬀerence Pricing volume, an early reference on the BSDE representation
+of dynamic convex risk measures via inf-convolution with a penalty function.
+✓ Thank you very much for this helpful suggestion. As suggested, we have added these two references
+into the reference list and cited them in the context; see reference [2] on page 30, reference [30]
+on page 31, lines 20-21 on page 2, lines 11-12 on page 3, and lines -4 and -6 on page 9 for details.
+• 5. Exposition and ﬁnancial relevance . Apart from Example 2.1 and Example 3.2(iii), the
+paper gives little ﬁnancial interpretation of the four growth regimes; a short paragraph linking
+the quadratic case to exponential-utility indiﬀerence pricing, and the sub-quadratic/super-linear
+cases to power-type utilities, would help readers outside the BSDE community. A single table
+summarizing, for each case of Theorem 3.1, the triple (growth of f/g ; admissible space for ξ;
+underlying reference in Prop. 2.3) would also ease cross-referencing with the heavy Orlicz-space
+notation (p. 6) and with Example 3.2.
+✓ Thank you very much for this constructive suggestion. As suggested, we have added a paragraph
+to link our result to utility indiﬀerence pricing problem, and a table to summarize some key
+points; see the ﬁnal paragraph on page 9, and the ﬁrst three paragraphs on page 10 for details.
+• 6. Abstract. It would help to state explicitly, already at this stage, that the attainability result
+concerns the tailor-made setsQ(ξ;f) introduced in Section 3, rather than the classical setsQ1 or
+Q2 recalled in the Introduction-this avoids any ambiguity for a reader who consults the abstract
+alone.
+2
+===== PAGE 3 =====
+✓ Thank you very much for this helpful suggestion. As suggested, the corresponding revisions have
+been made; see line 7 in the Abstract for details.
+• 7. Introduction. Kobylanski’s foundational paper on quadratic BSDEs [43] appears in the
+reference list, but I did not ﬁnd it cited in the text where quadratic-growth generators are ﬁrst
+discussed, alongside Pardoux-Peng [47]; an inline citation there seems warranted.
+✓ Thank you very much for this helpful suggestion. As suggested, the corresponding revisions have
+been made; see line 19 on page 2 for details.
+• 8. Theorem 3.1(iv), p. 9. The sentence “. . . and Y ∗∈∩ µ>0 exp(µL) by the expression that for
+each ¯µ> 0, . . . ” reads awkwardly; I would suggest “. . . and the condition Y ∗∈∩ µ>0 exp(µL)
+is replaced by the requirement that, for each ¯µ> 0, . . . ”.
+✓ Thank you very much for this helpful suggestion. As suggested, the corresponding revisions have
+been made; see lines 8-9 from the bottom of page 9 for details.
+• 9. Example 3.2 . The constants γ,λ,c,α are ﬁxed once and for all in Section 2, yet they are
+reused with diﬀerent concrete values in each of the seven items of Example 3.2; a short remark
+to this eﬀect at the start of the example would prevent any confusion.
+✓ Thank you very much for this helpful suggestion. As suggested, the corresponding revisions have
+been made; see the ﬁrst two lines in Example 3.3 of page 10 for details.
+• 10. Reference [30] . Fan, Hu and Tang’s “A user’s guide to 1D nonlinear backward stochas-
+tic diﬀerential equations with applications and open problems” is cited as the arXiv preprint
+2309.06233v1; if it has appeared in a journal since submission, the reference should be updated
+accordingly.
+✓ Thank you very much for this helpful suggestion. As suggested, the reference has been updated;
+see the reference [34] on page 31 for details.
+Reviewer ♯ 2
+• 1. In assumption (H2) (p. 7) it would be worth to recall that α∈ (1, 2). In Assumption (H3) the
+authors should specify the domain of λ.
+✓ Thank you very much for this helpful suggestion. As suggested, the corresponding revisions have
+been made; see line 8 on page 7 for details.
+• 2. The relevant cases in Example 3.2 (as well as remark 3.3) are very interesting and highlight
+the importance of Theorem 3.1. Therefore, I would suggest dedicating a subsection to them to
+put more emphasis on these aspects.
+✓ Thank you very much for this valuable suggestion. As suggested, the corresponding revisions
+have been made; see Subsection 3.2 on page 10 for details.
+3
+===== PAGE 4 =====
+• 3. Concerning Remark 3.3, (i), Delbaen, Hu and Bao do assume that f is independent of (ω,t ),
+while Delbaen, Peng and Rosazza Gianin not necessarily. The authors should clarify this part of
+the remark.
+✓ Thank you very much for this helpful suggestion. As suggested, the corresponding revisions have
+been made; see (i) of Remark 3.4 on page 12 for details.
+• 4. Concerning Remark 3.3, (iii), the authors could discuss a bit more the numerical impact of
+their result and/or add some references to the literature on this argument.
+✓ Thank you very much for this helpful suggestion. As suggested, the corresponding revisions have
+been made; see (iii) of Remark 3.4 on page 13 and references [11] and [12] on page 30 for details.
+• 5. In Remark 3.3, there are two items (v) and no item (iv). Please ﬁx this typo.
+✓ Thank you very much for ﬁnding this error. As suggested, it has been corrected; see (iv) and (v)
+of Remark 3.4 on page 13 for details.
+• 6. Mid-p. 2: the sentence “Given a lower ... . For any ... we deﬁne...” should be rewritten as
+“Given a ..., for any ... we deﬁne”. Similarly at mid-page 3.
+✓ Thank you very much for ﬁnding this error. As suggested, it has been corrected; see line 10 from
+the bottom of page 2 and line 18 on page 3 for details.
+• 7. References [25] and [26] should be exchanged. Reference [50] should be updated since it
+appeared on “Probability, Uncertainty and Quantitative Risk” in 2024.
+✓ Thank you very much for this helpful suggestion. As suggested, the corresponding revisions have
+been made; see references [28] and [29] on page 31, and reference [54] on page 32 for details.
+The associate editor
+• 1. The authors should add the appropriate normalization assumption, or clarify whether a two-
+parameter evaluation is intended, and then check all theorem statements, proofs, examples, and
+claims of generality accordingly. In particular, the ﬁnal paragraph of Section 4.2 should provide
+a direct veriﬁcation of the four utility axioms under the corrected assumptions.
+✓ Thank you very much for this constructive suggestion. As suggested, the corresponding revisions
+have been made. In particular, we have added an additional property (see line 9 of page 2),
+adjusted assumption (A0) (see line 13 of page 8) and assumptions (A1)-(A5) (see lines 2-5 of
+page 9), provided a direct veriﬁcation of the ﬁve utility axioms (see paragraphs 3-6 on page
+21 and paragraphs 1-2 on page 22), and accordingly modiﬁed the proof of Theorem 3.2 (see
+Subsections 4.2-4.5 for more details).
+• 2. The examples should also be checked carefully. In Example 3.2(iii), the quadratic-penalty
+4
+===== PAGE 5 =====
+utility should involve
+− 1
+γ ln E [exp(−γξ)|Ft].
+✓ Thank you very much for ﬁnding this error. As suggested, it has been corrected; see (iii) of
+Example 3.3 on page 11 for details.
+• 3. The assumptions and conjugate in Example 3.2(v), and the claimed veriﬁcation of (A1) in
+Example 3.2(vii), also require correction.
+✓ Thank you very much for ﬁnding these two errors. As suggested, they have been corrected; see
+(v) and (vii) of Example 3.3 on pages 11-12 for details.
+5
